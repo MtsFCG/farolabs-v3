@@ -49,3 +49,8 @@ build/
 .data/
 data/
 
+
+# Excepción: este repo es un sitio estático (GitHub Pages). Sus imágenes
+# son parte del sitio y deben versionarse, si no, producción queda sin íconos.
+!assets/**
+!favicon.svg
