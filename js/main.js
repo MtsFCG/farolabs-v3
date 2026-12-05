@@ -61,6 +61,8 @@
         }, OPEN_MS);
       } else {
         helpToggle.focus();
+        // Aviso para el bloque del formulario (limpia advertencias al cerrar).
+        hero.dispatchEvent(new CustomEvent('help:close'));
       }
     }
 
@@ -103,66 +105,130 @@
     var statusEl = form.querySelector('[data-form-status]');
     var ENDPOINT = window.FAROLABS_FORM_ENDPOINT || '/api/leads';
 
-    function fieldError(input, msg) {
+    var consentimiento = form.querySelector('[name="consentimiento"]');
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Reglas por campo: devuelven el mensaje de error, o '' si está bien.
+    var reglas = {
+      // RN-01: Nombre obligatorio
+      nombre: function (v) { return v ? '' : 'Ingresa tu nombre.'; },
+      // RN-02 (simplificado): Contacto siempre email
+      valor_contacto: function (v) {
+        if (!v) return 'Ingresa tu correo.';
+        return emailRe.test(v) ? '' : 'Correo no válido.';
+      },
+      // RN-03: Descripción mínimo 10 caracteres
+      descripcion: function (v) { return v.length >= 10 ? '' : 'Mínimo 10 caracteres.'; }
+      // RN-04: Urgencia tiene default, no se valida
+    };
+
+    function errorEl(input) {
       var group = input.closest('.form__group');
-      var errEl = group ? group.querySelector('.form__error') : null;
-      if (errEl) errEl.textContent = msg || '';
-      input.classList.toggle('error', !!msg);
-      input.classList.toggle('valid', !msg);
+      return group ? group.querySelector('.form__error') : null;
+    }
+
+    // estado: 'error' | 'valid' | 'none' (sin marcar)
+    function marcar(input, estado, msg) {
+      var errEl = errorEl(input);
+      if (errEl) errEl.textContent = estado === 'error' ? msg : '';
+      input.classList.toggle('error', estado === 'error');
+      input.classList.toggle('valid', estado === 'valid');
+    }
+
+    function vacio(input) { return !input.value.trim(); }
+
+    // Revisa un campo. Con `estricto` (al enviar) los vacíos también son
+    // error; sin él (al salir del campo o al escribir), un campo vacío no
+    // se marca: no se le reclama a nadie lo que aún no escribió. Si ya
+    // tenía error (de un intento de envío), lo conserva hasta corregirlo.
+    function revisar(input, estricto) {
+      var regla = reglas[input.name];
+      if (!regla) return true;
+      if (!estricto && vacio(input)) {
+        if (!input.classList.contains('error')) marcar(input, 'none');
+        return true;
+      }
+      var msg = regla(input.value.trim());
+      marcar(input, msg ? 'error' : 'valid', msg);
       return !msg;
     }
 
+    // RN-06: Consentimiento de política de privacidad obligatorio
+    function revisarConsentimiento(estricto) {
+      if (!consentimiento) return true;
+      var errEl = errorEl(consentimiento);
+      var ok = consentimiento.checked;
+      if (errEl) errEl.textContent = (!ok && estricto) ? 'Debes aceptar la política de privacidad.' : '';
+      return ok;
+    }
+
+    function campos() { return form.querySelectorAll('.form__input'); }
+
+    function limpiarEstado() {
+      if (statusEl && !(submitBtn && submitBtn.disabled)) {
+        statusEl.textContent = '';
+        statusEl.className = 'form__status';
+      }
+    }
+
+    // Validación en vivo: al salir del campo, y mientras escribe si ya
+    // tenía error (para que el rojo desaparezca apenas se corrige).
+    campos().forEach(function (inp) {
+      inp.addEventListener('blur', function () { revisar(inp, false); });
+      inp.addEventListener('input', function () {
+        if (inp.classList.contains('error')) revisar(inp, false);
+      });
+    });
+    if (consentimiento) {
+      consentimiento.addEventListener('change', function () { revisarConsentimiento(false); });
+    }
+
+    // Al cerrar el panel: se conserva lo escrito, pero se quitan las
+    // advertencias de campos vacíos (p. ej. las de un intento de envío) y
+    // el aviso general. Un campo con texto mal escrito sigue advertido.
+    if (hero) {
+      hero.addEventListener('help:close', function () {
+        campos().forEach(function (inp) { if (vacio(inp)) marcar(inp, 'none'); });
+        revisarConsentimiento(false);
+        limpiarEstado();
+      });
+    }
+
+    // Al recargar la página el formulario debe quedar vacío (Firefox y la
+    // caché de "atrás" restauran lo escrito). Solo si el panel está cerrado,
+    // para no borrar a quien alcanzó a escribir antes del evento.
+    function vaciarFormulario() {
+      form.reset();
+      campos().forEach(function (inp) { marcar(inp, 'none'); });
+      revisarConsentimiento(false);
+      limpiarEstado();
+    }
+    window.addEventListener('pageshow', function () {
+      if (!hero || !hero.classList.contains('is-open')) vaciarFormulario();
+    });
+
     function validar() {
       var ok = true;
-      var nombre = form.querySelector('[name="nombre"]');
-      var contacto = form.querySelector('[name="valor_contacto"]');
-      var descripcion = form.querySelector('[name="descripcion"]');
+      campos().forEach(function (inp) { if (!revisar(inp, true)) ok = false; });
+      if (!revisarConsentimiento(true)) ok = false;
       var urgencia = form.querySelector('[name="urgencia"]');
-
-      // RN-01: Nombre obligatorio
-      if (!nombre.value.trim()) { fieldError(nombre, 'Ingresa tu nombre.'); ok = false; }
-      else fieldError(nombre, '');
-
-      // RN-02 (simplificado): Contacto siempre email
-      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!contacto.value.trim()) { fieldError(contacto, 'Ingresa tu correo.'); ok = false; }
-      else if (!emailRe.test(contacto.value.trim())) { fieldError(contacto, 'Correo no válido.'); ok = false; }
-      else fieldError(contacto, '');
-
-      // RN-03: Descripción mínimo 10 caracteres
-      if (descripcion.value.trim().length < 10) { fieldError(descripcion, 'Mínimo 10 caracteres.'); ok = false; }
-      else fieldError(descripcion, '');
-
-      // RN-06: Consentimiento de política de privacidad obligatorio
-      var consentimiento = form.querySelector('[name="consentimiento"]');
-      if (consentimiento && !consentimiento.checked) {
-        var cGroup = consentimiento.closest('.form__group');
-        var cErr = cGroup ? cGroup.querySelector('.form__error') : null;
-        if (cErr) cErr.textContent = 'Debes aceptar la política de privacidad.';
-        ok = false;
-      }
-
-      // RN-04: Urgencia tiene default; RN-05 se maneja al enviar
       return { ok: ok, data: {
-        nombre: nombre.value.trim(),
-        contacto: contacto.value.trim(),
-        descripcion: descripcion.value.trim(),
+        nombre: form.querySelector('[name="nombre"]').value.trim(),
+        contacto: form.querySelector('[name="valor_contacto"]').value.trim(),
+        descripcion: form.querySelector('[name="descripcion"]').value.trim(),
         urgencia: urgencia ? urgencia.value : 'media',
         consentimiento: consentimiento ? consentimiento.checked : false
       } };
     }
-
-    // Validación en vivo
-    form.querySelectorAll('.form__input').forEach(function (inp) {
-      inp.addEventListener('blur', function () { validar(); });
-      inp.addEventListener('input', function () { if (inp.classList.contains('error')) validar(); });
-    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var res = validar();
       if (!res.ok) {
         if (statusEl) { statusEl.textContent = 'Revisa los campos marcados.'; statusEl.className = 'form__status error'; }
+        // Lleva el cursor al primer campo con problema
+        var primero = form.querySelector('.form__input.error') || (consentimiento && !consentimiento.checked ? consentimiento : null);
+        if (primero) primero.focus();
         return;
       }
       // RN-05: deshabilitar botón durante el envío
