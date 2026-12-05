@@ -33,22 +33,33 @@
   const helpToggle = document.querySelector('[data-help-toggle]');
   const helpPanel = document.querySelector('[data-help-panel]');
   const helpForm = document.querySelector('[data-help-form]');
-  const heroFaro = document.querySelector('[data-hero-faro]');
-  const introText = document.querySelector('.hero__intro-text');
 
   if (hero && helpToggle && helpPanel && helpForm) {
     let firstField = helpForm.querySelector('input, select, textarea');
 
+    // Duración de la apertura en CSS (--hero-dur); se usa para el foco y
+    // para quitar el overflow:hidden del form una vez desplegado.
+    var OPEN_MS = 500;
+    var settleTimer = null;
+
+    // La visibilidad del form y del faro la maneja el CSS con
+    // opacity + visibility (no `hidden`), para que puedan animarse.
     function setOpen(open) {
+      if (open === hero.classList.contains('is-open')) return;
+      clearTimeout(settleTimer);
+      hero.classList.add('has-toggled');
+      hero.classList.remove('is-settled');
       hero.classList.toggle('is-open', open);
       helpToggle.setAttribute('aria-expanded', String(open));
       helpToggle.textContent = open ? 'Cerrar ✕' : 'Necesito ayuda';
-      helpForm.hidden = !open;
-      if (heroFaro) heroFaro.hidden = !open;
-      if (open && firstField) {
-        // Pequeño retardo para que la transición del grid inicie primero
-        setTimeout(function () { firstField.focus(); }, 300);
-      } else if (!open && helpToggle) {
+      if (open) {
+        settleTimer = setTimeout(function () {
+          hero.classList.add('is-settled');
+          // Foco al terminar el despliegue: evita que el navegador haga
+          // scroll a un campo que todavía se está moviendo.
+          if (firstField) firstField.focus({ preventScroll: true });
+        }, OPEN_MS);
+      } else {
         helpToggle.focus();
       }
     }

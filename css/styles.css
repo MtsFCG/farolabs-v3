@@ -169,23 +169,48 @@ input, select, textarea { font: inherit; border: none; outline: none; }
 }
 .hero__subtitle { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); max-width: 40rem; margin-bottom: 1.75rem; opacity: 0.95; line-height: 1.4; }
 
+/* ----------------------------------------
+   Coreografía abrir/cerrar "Necesito ayuda"
+   Abrir:  columna crece → texto se desvanece → form se despliega → faro entra.
+   Cerrar: orden inverso (form y faro salen primero, luego vuelve el texto).
+   Nada usa display:none durante la animación: se oculta con
+   opacity + visibility (visibility también saca del tab order / lector).
+   ---------------------------------------- */
+.hero {
+  --hero-dur: 0.5s;
+  --hero-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
 /* Faro morse (aparece al abrir el panel, centrado horizontal y subido verticalmente) */
 .hero__faro {
+  position: absolute;
+  top: 10%;
+  left: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
   color: var(--color-blanco);
+  pointer-events: none;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  /* Al cerrar: sale rápido y sin espera */
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
 }
 .hero.is-open .hero__faro {
   opacity: 1;
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
+  visibility: visible;
+  transform: translate(-50%, 0);
+  /* Al abrir: entra cuando la columna ya casi terminó de moverse */
+  transition:
+    opacity 0.45s ease 0.3s,
+    transform 0.45s var(--hero-ease) 0.3s,
+    visibility 0s 0.3s;
 }
 .hero__faro-icon { width: 96px; height: 96px; }
 .hero__faro-lighthouse { position: relative; display: inline-block; }
@@ -201,7 +226,9 @@ input, select, textarea { font: inherit; border: none; outline: none; }
   background: var(--color-faro);
   box-shadow: 0 0 12px 4px var(--color-faro);
   animation: morse-farolabs 6s steps(1, end) infinite;
+  animation-play-state: paused;
 }
+.hero.is-open .hero__faro-light { animation-play-state: running; }
 @keyframes morse-farolabs {
   0%, 5%, 10% { opacity: 1; } 7% { opacity: 0.15; }
   15%, 20% { opacity: 1; } 17% { opacity: 0.15; }
@@ -218,23 +245,54 @@ input, select, textarea { font: inherit; border: none; outline: none; }
   100% { opacity: 1; }
 }
 
+/* Texto de la izquierda: la transición vive en el estado base para que
+   también se anime al cerrar (antes volvía de golpe). */
+.hero__intro-text {
+  transition:
+    opacity 0.35s ease 0.2s,
+    transform 0.35s var(--hero-ease) 0.2s,
+    visibility 0.35s 0.2s;
+}
+
 /* Panel que se revela (columna derecha) */
 .hero__panel {
+  position: relative;
   background: rgba(255,255,255,0.97);
   border-radius: 0;            /* puntas agudas, coherente con el formulario */
   padding: 1.25rem;
   align-self: center;
-  transition: grid-column var(--transition);
+  transition: background var(--hero-dur) var(--hero-ease);
 }
-.hero__toggle { width: 100%; }
-.hero__panel-form { margin-top: 1rem; }
-
-/* Estado abierto (lo controla JS con clase .is-open en .hero) */
-.hero__faro[hidden] { display: none; }
-.hero__panel-form[hidden] { display: none; }
-
-.hero__panel { position: relative; }
 .hero.is-open .hero__panel { background: rgba(255,255,255,1); }
+.hero__toggle { width: 100%; }
+
+/* Form: se despliega en altura (0fr → 1fr) y luego aparece con fade. */
+.hero__panel-form {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s var(--hero-ease) 0.05s,
+    opacity 0.15s ease,
+    visibility 0.35s 0.05s;
+}
+.hero__panel-form > .form {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 1rem;
+}
+.hero.is-open .hero__panel-form {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--hero-dur) var(--hero-ease),
+    opacity 0.3s ease 0.12s,
+    visibility 0s;
+}
+/* Mientras está abierto, que los focus rings / sombras no se corten */
+.hero.is-open.is-settled .hero__panel-form > .form { overflow: visible; }
 
 /* Botón cerrar: esquina superior derecha, mismo nivel que la etiqueta "Nombre" */
 .hero.is-open .hero__toggle {
@@ -251,30 +309,53 @@ input, select, textarea { font: inherit; border: none; outline: none; }
 }
 .hero.is-open .hero__toggle:hover { color: var(--color-negro); background: transparent; }
 
+/* El botón cambia de forma/posición en un frame: lo enmascaramos con un
+   fade-in corto en cada cambio de estado (solo tras la 1ª interacción,
+   para que no parpadee al cargar la página). */
+.hero.has-toggled .hero__toggle { animation: hero-toggle-in-a 0.3s ease both; }
+.hero.has-toggled.is-open .hero__toggle { animation: hero-toggle-in-b 0.25s ease both; }
+@keyframes hero-toggle-in-a { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-toggle-in-b { from { opacity: 0; } to { opacity: 1; } }
+
 /* Escritorio: el panel crece y empuja el texto; el título se desvanece y aparece el faro */
 @media (min-width: 768px) {
+  .hero__inner { transition: grid-template-columns var(--hero-dur) var(--hero-ease); }
   .hero.is-open .hero__inner { grid-template-columns: 0.85fr 1.15fr; }
   .hero.is-open .hero__intro-text {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
-    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    /* Al abrir: se va enseguida, antes de que entre el faro */
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
   }
-  .hero.is-open .hero__faro { display: flex; }
-  .hero__panel { transition: grid-column var(--transition), background var(--transition); }
-  .hero__inner { transition: grid-template-columns var(--transition); }
 }
 /* Móvil: el faro se va a la esquina superior derecha (aprovecha el hueco al lado de Farolabs) */
 @media (max-width: 767px) {
-  .hero.is-open .hero__faro {
-    position: absolute;
+  .hero__faro {
     top: 0.25rem;
     right: 0;
     left: auto;
-    transform: none;
     margin: 0;
+    transform: translateY(8px);
   }
-  .hero.is-open .hero__faro-img { width: 132px; }
+  .hero.is-open .hero__faro { transform: none; }
+  .hero__faro-img { width: 132px; }
+}
+
+/* Sin animaciones para quien lo pide en el sistema */
+@media (prefers-reduced-motion: reduce) {
+  .hero__inner,
+  .hero__panel,
+  .hero__panel-form,
+  .hero__intro-text,
+  .hero__faro,
+  .hero.is-open .hero__faro,
+  .hero.is-open .hero__panel-form,
+  .hero.is-open .hero__intro-text { transition: none !important; }
+  .hero.has-toggled .hero__toggle { animation: none !important; }
 }
 
 /* ========================================
