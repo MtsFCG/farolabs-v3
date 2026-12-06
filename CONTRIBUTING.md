@@ -70,7 +70,19 @@ las borró una vez y producción quedó sin íconos.
   ignora `*.png`, `*.svg`, `*.jpg`, etc.
 - Antes de cada PR, comprueba: `git ls-files assets favicon.svg`.
 
-### 3.3 `SPEC.md` es la fuente de verdad
+### 3.3 Solo el sitio se publica en farolabs.pro
+
+GitHub Pages publica todo lo que está en la raíz del repo. `_config.yml`
+excluye lo que no es parte del sitio (SPEC, estas reglas, `backend/`).
+
+- Todo archivo o carpeta nuevo que **no** sea del sitio (documentación, notas,
+  scripts) se agrega a `exclude` en `_config.yml` **en el mismo PR**.
+- **No borres** `_config.yml` ni agregues `.nojekyll`: desactivaría esa lista y
+  los archivos internos volverían a quedar públicos en el dominio.
+- Después de fusionar, comprueba que responden 404:
+  `curl -s -o /dev/null -w "%{http_code}\n" https://farolabs.pro/SPEC.md`
+
+### 3.4 `SPEC.md` es la fuente de verdad
 
 - Si cambias comportamiento, diseño o textos, **actualiza `SPEC.md` en el
   mismo PR**. Los textos marcados como «literal» deben coincidir con el HTML.
