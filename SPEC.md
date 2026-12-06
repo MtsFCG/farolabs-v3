@@ -59,16 +59,20 @@ farolabs-v3/
   botones) en vez de glow suave. El panel del formulario también es `border-radius: 0`.
 
 ### 1.4 Estructura HTML (one-page + privacidad)
-- `<head>`: meta SEO, Open Graph, Twitter card, canonical (`https://farolabs.pro/`),
+- `<head>`: meta SEO, Open Graph (`og:site_name`, `og:locale es_CL`, imagen
+  `assets/brand/og-image.png` 1200×630), Twitter card, JSON-LD
+  `ProfessionalService`, canonical (`https://farolabs.pro/`),
   fuentes (preconnect + Google Fonts), favicon, y `<script>` inline que define
   `window.FAROLABS_FORM_ENDPOINT` (URL del Apps Script desplegado).
+- Voz del sitio: «nosotros» y trato de «tú».
 - `<body>` (index.html):
   - skip-link (accesibilidad).
   - `<header>` con logo (faro-indigo.svg, 22px) + botón menú hamburguesa
     (`data-menu-btn`) + `<nav>` (`data-menu`). El nav tiene: Inicio (#hero),
     Bitácora (#valores), Contacto (abre el formulario del hero vía `data-help-open`).
   - `<main>`:
-    - `#hero`      (grid 2 columnas; ver sección 2).
+    - `#hero`      (grid 2 columnas; ver sección 2). El `<h1 class="hero__heading">`
+      agrupa la marca (`.hero__title`) y el subtítulo (`.hero__subtitle`) como spans.
     - `#valores`   (Bitácora del Faro: grid 50/50; ver sección 4).
   - `<footer>` con marca (faro.svg blanco, 18px, a la izquierda del texto),
     año dinámico (`data-year`) y enlace a Política de Privacidad.
@@ -111,8 +115,9 @@ sitio (la sección `#contacto` fue eliminada).
 
 ### 2.1 Escritorio
 - Grid de 2 columnas dentro de `.hero__inner`.
-- **Columna izquierda (`hero__intro`):** titular + subtítulo + CTA "Conoce la
-  Bitácora" (apunta a `#valores`).
+- **Columna izquierda (`hero__intro`):** titular "Farolabs" + subtítulo
+  "Consultoría de procesos y automatización de extremo a extremo" (texto literal)
+  + CTA "Conoce la Bitácora" (apunta a `#valores`).
 - **Columna derecha (`hero__panel`):** arranca angosta mostrando solo el botón
   "Necesito ayuda". Al activarlo, el panel **empuja** (la columna crece de
   angosta a ancha: `1fr 0.4fr` → `0.85fr 1.15fr`) y revela los 5 campos.
@@ -235,29 +240,42 @@ de 2 columnas (50/50) en escritorio, apilado en móvil.
 - `.bitacora__grid`: `grid-template-columns: 1fr 1fr; gap: 3rem` (escritorio).
 - **Izquierda (`.bitacora__intro`):** título "De la complejidad a la ventaja" +
   párrafo de presentación (justificado). Texto literal:
-  > Transformamos la complejidad operativa en ventajas competitivas. Evaluamos la
-  > arquitectura actual de sus procesos. Diseñamos e implementamos las soluciones
-  > tecnológicas exactas que tu negocio necesita, ya sea mediante el desarrollo de
-  > software a medida o la integración estratégica de herramientas comerciales ya
-  > existentes, que garanticen la continuidad operativa, la visibilidad de datos en
-  > tiempo real y la máxima eficiencia en cada área de su organización.
+  > Transformamos la complejidad operativa en ventajas competitivas. Analizamos
+  > cómo funcionan hoy tus procesos, los rediseñamos para eliminar lo que no
+  > aporta y los ponemos en marcha con las herramientas adecuadas: desde una
+  > mejor organización del trabajo hasta la automatización de procesos. El
+  > resultado es continuidad operativa, visibilidad de datos en tiempo real y
+  > máxima eficiencia en cada área de tu organización.
 - **Derecha (`.bitacora__lista`):** los 3 pilares (ver 4.2).
 - En móvil (`max-width: 767px`): `.bitacora__grid` pasa a 1 columna.
 
 ### 4.2 Los 3 pilares (texto literal)
-1. **Ingeniería de Procesos** — Analizo cómo opera tu empresa hoy para encontrar
-   fugas de dinero, duplicidad de tareas o pérdidas de tiempo.
-2. **Evaluación Tecnológica Inteligente** — Decidimos objetivamente qué te
-   conviene más: configurar e integrar un software que ya existe en el mercado
-   (ahorrando costos) o desarrollar un sistema a medida desde cero si tu operación
-   es muy específica.
-3. **Implementación y Adopción Total** — No te entrego un sistema y desaparezco.
-   Integro las herramientas con tu infraestructura actual y capacito a tu equipo
-   para asegurar que el software realmente se use y rinda frutos.
+Enfoque: ingeniería de procesos primero; la tecnología es un medio, no el
+producto. No mencionar «software» en las tarjetas (decisión del dueño: el
+software es el último paso y el mercado de venta de software está saturado).
+
+1. **Diagnóstico de Procesos** — Levantamos cómo funciona hoy tu operación, paso
+   a paso y con quienes la ejecutan, para encontrar cuellos de botella, tareas
+   duplicadas, reprocesos y fugas de dinero.
+2. **Rediseño de Procesos** — Rediseñamos cada flujo para que sea simple, medible
+   y con responsables claros. Solo después elegimos la herramienta: a veces basta
+   con ordenar el trabajo; otras conviene automatizarlo.
+3. **Implementación y Adopción** — No te entregamos un informe y desaparecemos.
+   Ponemos en marcha el nuevo proceso junto a tu equipo, capacitamos a las
+   personas y medimos los resultados para ajustar lo que haga falta.
 
 ### 4.3 Tipografía y justificación
 - Título de sección `.section__title`: "Bitácora del Faro".
-- Todos los párrafos (intro y pilares) con `text-align: justify` (bloque recto).
+- Párrafos (intro y pilares) justificados **solo en escritorio** (≥768px), con
+  `hyphens: auto`. En móvil van alineados a la izquierda para evitar huecos.
+- Color del texto: `--color-texto-sec` (contraste WCAG AA).
+
+### 4.4 Comportamiento
+- Escritorio: la intro es `position: sticky` (debajo del header) y acompaña el
+  recorrido por las tarjetas.
+- Móvil: en cada tarjeta el número va sobre el título (`flex-direction: column`).
+- Hover de tarjeta (desplazamiento + sombra dura) desactivado con
+  `prefers-reduced-motion`.
 
 ---
 
@@ -275,7 +293,8 @@ de 2 columnas (50/50) en escritorio, apilado en móvil.
 | Blanco       | `#FFFFFF` | `--color-blanco`     | fondos                                   |
 | Azul egipcio | `#1034A6` | `--color-indigo`     | accentos, marca, sombra dura del form    |
 | Negro        | `#1A1A1A` | `--color-negro`      | texto y áreas oscuras                    |
-| Gris         | `#8A8A8A` | `--color-gris`       | textos secundarios                       |
+| Gris         | `#8A8A8A` | `--color-gris`       | solo bordes y detalles (no para texto)   |
+| Texto sec.   | `#5C5C5C` | `--color-texto-sec`  | textos secundarios (6,7:1, WCAG AA)      |
 | Luz del faro | `#FFFFFF` | `--color-faro`       | blanco, un solo color, una dimensión     |
 
 - Tokens en `:root` de `css/styles.css`.
@@ -284,6 +303,11 @@ de 2 columnas (50/50) en escritorio, apilado en móvil.
 - El faro es de un solo color (blanco en hero/footer, azul egipcio en header) y
   una sola dimensión (tamaño fijo). La luz morse parpadea por opacidad, sin
   cambiar color ni tamaño.
+- **Idea pendiente — probar "Dorado envejecido"** como color de acento
+  alternativo al azul egipcio (`#1034A6`). Sugerencia: tono dorado apagado/desaturado
+  (ej. `#B8860B` dark goldenrod o `#C9A227` envejecido) para dar calidez y
+  sofisticación al sitio. Probar en botones, sombras duras del form y detalles de
+  marca. Evaluar contraste WCAG AA sobre fondo blanco antes de adoptar.
 - Footer: icono faro a la izquierda del texto "FAROLABS" (`flex` con `gap`),
   `padding: 3.5rem 0` (más alto que el inicial de 2rem).
 
