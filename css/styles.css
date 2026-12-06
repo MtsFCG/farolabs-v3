@@ -159,7 +159,10 @@ input, select, textarea { font: inherit; border: none; outline: none; }
   align-items: center;
 }
 .hero__intro { color: var(--color-blanco); position: relative; }
+/* El <h1> agrupa marca + subtítulo (SEO); cada parte conserva su estilo. */
+.hero__heading { margin: 0; font: inherit; }
 .hero__title {
+  display: block;
   font-family: var(--font-titulos);
   font-weight: 800;
   font-size: clamp(3.5rem, 11vw, 7.5rem);
@@ -167,7 +170,7 @@ input, select, textarea { font: inherit; border: none; outline: none; }
   letter-spacing: 0.005em;
   margin-bottom: 1.25rem;
 }
-.hero__subtitle { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); max-width: 40rem; margin-bottom: 1.75rem; opacity: 0.95; line-height: 1.4; }
+.hero__subtitle { display: block; font-family: var(--font-body); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); max-width: 40rem; margin-bottom: 1.75rem; opacity: 0.95; line-height: 1.4; }
 
 /* ----------------------------------------
    Coreografía abrir/cerrar "Necesito ayuda"
