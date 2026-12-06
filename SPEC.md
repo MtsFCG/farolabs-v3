@@ -115,8 +115,9 @@ sitio (la sección `#contacto` fue eliminada).
 
 ### 2.1 Escritorio
 - Grid de 2 columnas dentro de `.hero__inner`.
-- **Columna izquierda (`hero__intro`):** titular + subtítulo + CTA "Conoce la
-  Bitácora" (apunta a `#valores`).
+- **Columna izquierda (`hero__intro`):** titular "Farolabs" + subtítulo
+  "Consultoría de procesos y automatización de extremo a extremo" (texto literal)
+  + CTA "Conoce la Bitácora" (apunta a `#valores`).
 - **Columna derecha (`hero__panel`):** arranca angosta mostrando solo el botón
   "Necesito ayuda". Al activarlo, el panel **empuja** (la columna crece de
   angosta a ancha: `1fr 0.4fr` → `0.85fr 1.15fr`) y revela los 5 campos.
@@ -239,26 +240,29 @@ de 2 columnas (50/50) en escritorio, apilado en móvil.
 - `.bitacora__grid`: `grid-template-columns: 1fr 1fr; gap: 3rem` (escritorio).
 - **Izquierda (`.bitacora__intro`):** título "De la complejidad a la ventaja" +
   párrafo de presentación (justificado). Texto literal:
-  > Transformamos la complejidad operativa en ventajas competitivas. Evaluamos
-  > cómo funcionan hoy tus procesos y diseñamos e implementamos la solución
-  > tecnológica exacta que tu negocio necesita: automatización de procesos,
-  > desarrollo de software a medida o integración estratégica de herramientas que
-  > ya existen en el mercado. El resultado es continuidad operativa, visibilidad
-  > de datos en tiempo real y máxima eficiencia en cada área de tu organización.
+  > Transformamos la complejidad operativa en ventajas competitivas. Analizamos
+  > cómo funcionan hoy tus procesos, los rediseñamos para eliminar lo que no
+  > aporta y los ponemos en marcha con las herramientas adecuadas: desde una
+  > mejor organización del trabajo hasta la automatización de procesos. El
+  > resultado es continuidad operativa, visibilidad de datos en tiempo real y
+  > máxima eficiencia en cada área de tu organización.
 - **Derecha (`.bitacora__lista`):** los 3 pilares (ver 4.2).
 - En móvil (`max-width: 767px`): `.bitacora__grid` pasa a 1 columna.
 
 ### 4.2 Los 3 pilares (texto literal)
-1. **Ingeniería de Procesos** — Analizamos cómo opera tu empresa hoy para encontrar
-   fugas de dinero, duplicidad de tareas o pérdidas de tiempo.
-2. **Evaluación Tecnológica Inteligente** — Decidimos objetivamente qué te
-   conviene más: configurar e integrar un software que ya existe en el mercado
-   (ahorrando costos) o desarrollar un sistema a medida desde cero si tu operación
-   es muy específica.
-3. **Implementación y Adopción Total** — No te entregamos un sistema y
-   desaparecemos. Integramos las herramientas con tu infraestructura actual y
-   capacitamos a tu equipo para asegurar que el software realmente se use y
-   rinda frutos.
+Enfoque: ingeniería de procesos primero; la tecnología es un medio, no el
+producto. No mencionar «software» en las tarjetas (decisión del dueño: el
+software es el último paso y el mercado de venta de software está saturado).
+
+1. **Diagnóstico de Procesos** — Levantamos cómo funciona hoy tu operación, paso
+   a paso y con quienes la ejecutan, para encontrar cuellos de botella, tareas
+   duplicadas, reprocesos y fugas de dinero.
+2. **Rediseño de Procesos** — Rediseñamos cada flujo para que sea simple, medible
+   y con responsables claros. Solo después elegimos la herramienta: a veces basta
+   con ordenar el trabajo; otras conviene automatizarlo.
+3. **Implementación y Adopción** — No te entregamos un informe y desaparecemos.
+   Ponemos en marcha el nuevo proceso junto a tu equipo, capacitamos a las
+   personas y medimos los resultados para ajustar lo que haga falta.
 
 ### 4.3 Tipografía y justificación
 - Título de sección `.section__title`: "Bitácora del Faro".
