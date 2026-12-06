@@ -266,7 +266,16 @@ software es el último paso y el mercado de venta de software está saturado).
 
 ### 4.3 Tipografía y justificación
 - Título de sección `.section__title`: "Bitácora del Faro".
-- Todos los párrafos (intro y pilares) con `text-align: justify` (bloque recto).
+- Párrafos (intro y pilares) justificados **solo en escritorio** (≥768px), con
+  `hyphens: auto`. En móvil van alineados a la izquierda para evitar huecos.
+- Color del texto: `--color-texto-sec` (contraste WCAG AA).
+
+### 4.4 Comportamiento
+- Escritorio: la intro es `position: sticky` (debajo del header) y acompaña el
+  recorrido por las tarjetas.
+- Móvil: en cada tarjeta el número va sobre el título (`flex-direction: column`).
+- Hover de tarjeta (desplazamiento + sombra dura) desactivado con
+  `prefers-reduced-motion`.
 
 ---
 
@@ -284,7 +293,8 @@ software es el último paso y el mercado de venta de software está saturado).
 | Blanco       | `#FFFFFF` | `--color-blanco`     | fondos                                   |
 | Azul egipcio | `#1034A6` | `--color-indigo`     | accentos, marca, sombra dura del form    |
 | Negro        | `#1A1A1A` | `--color-negro`      | texto y áreas oscuras                    |
-| Gris         | `#8A8A8A` | `--color-gris`       | textos secundarios                       |
+| Gris         | `#8A8A8A` | `--color-gris`       | solo bordes y detalles (no para texto)   |
+| Texto sec.   | `#5C5C5C` | `--color-texto-sec`  | textos secundarios (6,7:1, WCAG AA)      |
 | Luz del faro | `#FFFFFF` | `--color-faro`       | blanco, un solo color, una dimensión     |
 
 - Tokens en `:root` de `css/styles.css`.
