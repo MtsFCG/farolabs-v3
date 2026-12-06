@@ -258,16 +258,256 @@
   }
 
   /* ======================
-     Hero: fondo animado (luciérnagas blanco/azul)
+     Hero: fondo animado
+     Efecto por defecto: luciérnagas. Para comparar alternativas (prototipo):
+       ?efecto=luciernagas | haz | orden | constelacion | mar
+     Con ?efecto=… aparece además un selector flotante abajo a la izquierda.
      ====================== */
   var canvas = document.querySelector('[data-hero-canvas]');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var ctx = canvas.getContext('2d');
     var heroEl = document.querySelector('.hero');
-    var particles = [];
-    var W = 0, H = 0, rafId = null, running = true;
+    var W = 0, H = 0, rafId = null, running = true, t0 = 0;
+    var BLANCO = '#FFFFFF', AZUL = '#1034A6', AZUL_CLARO = '#5B7BE0';
+    var isMobile = function () { return window.matchMedia('(max-width: 767px)').matches; };
+    var rand = function (a, b) { return a + Math.random() * (b - a); };
+    var smooth = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
-    var COLORS = ['#FFFFFF', '#1034A6']; // blanco y azul egipcio
+    var EFECTOS = {
+      /* 0. Luciérnagas (actual) */
+      luciernagas: {
+        nombre: 'Luciérnagas (actual)',
+        init: function () {
+          var count = isMobile() ? 22 : 50, colors = [BLANCO, AZUL];
+          this.p = [];
+          for (var i = 0; i < count; i++) {
+            this.p.push({
+              x: Math.random() * W, y: Math.random() * H, r: rand(1.2, 3),
+              vx: rand(-0.125, 0.125), vy: rand(-0.125, 0.125),
+              base: rand(0.3, 0.8), blink: rand(0, Math.PI * 2), blinkSpeed: rand(0.01, 0.04),
+              color: colors[Math.random() < 0.5 ? 0 : 1]
+            });
+          }
+        },
+        draw: function () {
+          for (var i = 0; i < this.p.length; i++) {
+            var p = this.p[i];
+            p.x += p.vx; p.y += p.vy; p.blink += p.blinkSpeed;
+            if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5;
+            if (p.y < -5) p.y = H + 5; if (p.y > H + 5) p.y = -5;
+            if (Math.random() < 0.002) p.color = Math.random() < 0.5 ? BLANCO : AZUL;
+            ctx.globalAlpha = Math.max(0, Math.min(1, p.base + Math.sin(p.blink) * 0.35));
+            ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      },
+
+      /* 1. Haz del faro: dos haces opuestos que giran lentamente desde un faro
+            lejano a la derecha, sobre un cielo con pocas estrellas. */
+      haz: {
+        nombre: 'Haz del faro',
+        init: function () {
+          this.stars = [];
+          for (var i = 0; i < (isMobile() ? 25 : 60); i++) {
+            this.stars.push({ x: Math.random() * W, y: Math.random() * H * 0.7, r: rand(0.5, 1.4), a: rand(0.2, 0.7), f: rand(0, 6) });
+          }
+        },
+        draw: function (t) {
+          var ox = W * (isMobile() ? 0.82 : 0.86), oy = H * 0.8;
+          var len = Math.hypot(W, H) * 1.1;
+          var giro = t * 0.00035;                 // una vuelta cada ~18 s
+          var abertura = 0.16;                    // mitad del ángulo del haz (rad)
+
+          for (var i = 0; i < this.stars.length; i++) {
+            var s = this.stars[i];
+            ctx.globalAlpha = s.a * (0.7 + 0.3 * Math.sin(t * 0.002 + s.f));
+            ctx.fillStyle = BLANCO;
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.globalCompositeOperation = 'lighter';
+          for (var k = 0; k < 2; k++) {
+            var ang = giro + k * Math.PI;
+            // Más intenso cuando el haz cruza de frente (vertical en pantalla).
+            var brillo = 0.6 + 0.4 * Math.abs(Math.sin(ang));
+            var g = ctx.createRadialGradient(ox, oy, 0, ox, oy, len);
+            g.addColorStop(0, 'rgba(255,255,255,' + (0.8 * brillo) + ')');
+            g.addColorStop(0.3, 'rgba(180,200,255,' + (0.35 * brillo) + ')');
+            g.addColorStop(1, 'rgba(16,52,166,0)');
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(ox + Math.cos(ang - abertura) * len, oy + Math.sin(ang - abertura) * len * 0.7);
+            ctx.lineTo(ox + Math.cos(ang + abertura) * len, oy + Math.sin(ang + abertura) * len * 0.7);
+            ctx.closePath();
+            ctx.fill();
+          }
+          // Destello de la linterna.
+          var halo = ctx.createRadialGradient(ox, oy, 0, ox, oy, 40);
+          halo.addColorStop(0, 'rgba(255,255,255,0.9)');
+          halo.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(ox, oy, 40, 0, Math.PI * 2); ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+          // Horizonte.
+          ctx.globalAlpha = 0.18; ctx.strokeStyle = BLANCO; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(0, oy + 6); ctx.lineTo(W, oy + 6); ctx.stroke();
+        }
+      },
+
+      /* 2. Del caos al orden: partículas desordenadas que se alinean en carriles
+            y fluyen en una dirección; luego se dispersan y el ciclo se repite. */
+      orden: {
+        nombre: 'Del caos al orden',
+        init: function () {
+          var n = isMobile() ? 45 : 110;
+          this.lanes = isMobile() ? 5 : 7;
+          this.p = [];
+          for (var i = 0; i < n; i++) {
+            this.p.push({
+              x: Math.random() * W, y: Math.random() * H,
+              vx: rand(-0.6, 0.6), vy: rand(-0.6, 0.6),
+              lane: i % this.lanes, speed: rand(1.1, 1.7),
+              color: Math.random() < 0.6 ? BLANCO : AZUL_CLARO
+            });
+          }
+        },
+        draw: function (t) {
+          // Ciclo de 20 s: caos (0-4) → ordenándose (4-9) → orden (9-15) → dispersión (15-20).
+          var c = (t / 1000) % 20;
+          var k = c < 4 ? 0 : c < 9 ? smooth((c - 4) / 5) : c < 15 ? 1 : 1 - smooth((c - 15) / 5);
+          var top = H * 0.2, gap = (H * 0.65) / (this.lanes - 1);
+          ctx.lineCap = 'round';
+          for (var i = 0; i < this.p.length; i++) {
+            var p = this.p[i], px = p.x, py = p.y;
+            // Caos: deriva aleatoria. Orden: velocidad constante hacia la derecha y atracción al carril.
+            p.vx += rand(-0.08, 0.08) * (1 - k);
+            p.vy += rand(-0.08, 0.08) * (1 - k);
+            var laneY = top + p.lane * gap;
+            p.vx = p.vx * (1 - 0.05 * k) + p.speed * 0.05 * k;
+            p.vy = p.vy * (1 - 0.06 * k) + (laneY - p.y) * 0.004 * k;
+            var vmax = 1.8; p.vx = Math.max(-vmax, Math.min(vmax, p.vx)); p.vy = Math.max(-vmax, Math.min(vmax, p.vy));
+            p.x += p.vx; p.y += p.vy;
+            if (p.x > W + 10) { p.x = -10; px = p.x; } if (p.x < -10) { p.x = W + 10; px = p.x; }
+            if (p.y > H + 10) { p.y = -10; py = p.y; } if (p.y < -10) { p.y = H + 10; py = p.y; }
+            // Estela proporcional a la velocidad: en orden se ven como flujos.
+            ctx.globalAlpha = 0.35 + 0.4 * k;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(p.x - (p.x - px) * (2 + 8 * k), p.y - (p.y - py) * (2 + 8 * k));
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+        }
+      },
+
+      /* 3. Constelación de bitácora: estrellas que se unen con líneas finas,
+            como una carta de navegación, y luego se desvanecen. */
+      constelacion: {
+        nombre: 'Constelación',
+        init: function () {
+          this.stars = [];
+          for (var i = 0; i < (isMobile() ? 40 : 90); i++) {
+            this.stars.push({ x: Math.random() * W, y: Math.random() * H, r: rand(0.6, 1.8), a: rand(0.3, 0.9), f: rand(0, 6) });
+          }
+          this.cons = [];
+          this.next = 0;
+        },
+        nueva: function (t) {
+          // Camino por vecinos más cercanos desde una estrella al azar.
+          var usadas = {}, idx = Math.floor(Math.random() * this.stars.length), path = [idx];
+          usadas[idx] = true;
+          var largo = 4 + Math.floor(Math.random() * 3);
+          while (path.length < largo) {
+            var a = this.stars[path[path.length - 1]], best = -1, bd = Infinity;
+            for (var j = 0; j < this.stars.length; j++) {
+              if (usadas[j]) continue;
+              var b = this.stars[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d > 40 && d < bd) { bd = d; best = j; }
+            }
+            if (best < 0 || bd > Math.min(W, H) * 0.35) break;
+            usadas[best] = true; path.push(best);
+          }
+          this.cons.push({ path: path, t0: t });
+        },
+        draw: function (t) {
+          for (var i = 0; i < this.stars.length; i++) {
+            var s = this.stars[i];
+            ctx.globalAlpha = s.a * (0.6 + 0.4 * Math.sin(t * 0.0015 + s.f));
+            ctx.fillStyle = BLANCO;
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          }
+          if (t > this.next && this.cons.length < 3) { this.nueva(t); this.next = t + 2500; }
+          ctx.lineWidth = 1.2;
+          for (var c = this.cons.length - 1; c >= 0; c--) {
+            var con = this.cons[c], e = (t - con.t0) / 1000;
+            var trazo = e / 1.2;                                   // segmentos dibujados
+            var alpha = e < 6 ? 1 : 1 - (e - 6) / 2;               // se mantiene y se apaga
+            if (alpha <= 0) { this.cons.splice(c, 1); continue; }
+            ctx.globalAlpha = 0.7 * alpha;
+            ctx.strokeStyle = '#9DB2F2';
+            ctx.beginPath();
+            var p0 = this.stars[con.path[0]];
+            ctx.moveTo(p0.x, p0.y);
+            for (var s2 = 1; s2 < con.path.length; s2++) {
+              var f = Math.max(0, Math.min(1, trazo - (s2 - 1)));
+              if (f <= 0) break;
+              var a2 = this.stars[con.path[s2 - 1]], b2 = this.stars[con.path[s2]];
+              ctx.lineTo(a2.x + (b2.x - a2.x) * f, a2.y + (b2.y - a2.y) * f);
+            }
+            ctx.stroke();
+            // Estrellas de la constelación resaltadas.
+            ctx.fillStyle = BLANCO;
+            for (var s3 = 0; s3 < con.path.length && s3 <= trazo; s3++) {
+              var st = this.stars[con.path[s3]];
+              ctx.globalAlpha = alpha;
+              ctx.beginPath(); ctx.arc(st.x, st.y, st.r + 1, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+      },
+
+      /* 4. Mar nocturno: líneas de olas sutiles en la parte baja del hero. */
+      mar: {
+        nombre: 'Mar nocturno',
+        init: function () {
+          this.olas = [];
+          var n = isMobile() ? 5 : 7;
+          for (var i = 0; i < n; i++) {
+            var prof = i / (n - 1);                               // 0 = lejos, 1 = cerca
+            this.olas.push({
+              y: H * (0.62 + prof * 0.33),
+              amp: 3 + prof * 10, len: 260 + prof * 260,
+              vel: 0.0004 + prof * 0.0006, fase: rand(0, 6),
+              a: 0.12 + prof * 0.25, color: i % 3 === 1 ? AZUL_CLARO : BLANCO
+            });
+          }
+        },
+        draw: function (t) {
+          ctx.lineWidth = 1.4;
+          for (var i = 0; i < this.olas.length; i++) {
+            var o = this.olas[i];
+            ctx.globalAlpha = o.a;
+            ctx.strokeStyle = o.color;
+            ctx.beginPath();
+            for (var x = 0; x <= W; x += 8) {
+              var y = o.y
+                + Math.sin(x / o.len * Math.PI * 2 + t * o.vel + o.fase) * o.amp
+                + Math.sin(x / (o.len * 0.45) * Math.PI * 2 - t * o.vel * 1.7) * o.amp * 0.35;
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        }
+      }
+    };
+
+    var param = new URLSearchParams(window.location.search).get('efecto');
+    var actual = EFECTOS[param] ? param : 'luciernagas';
+    var efecto = EFECTOS[actual];
 
     function size() {
       if (!heroEl) return;
@@ -279,47 +519,12 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function makeParticles() {
-      // Menos partículas en móvil para cuidar el rendimiento.
-      var count = window.matchMedia('(max-width: 767px)').matches ? 22 : 50;
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 1.2 + Math.random() * 1.8,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
-          base: 0.3 + Math.random() * 0.5,
-          blink: Math.random() * Math.PI * 2,
-          blinkSpeed: 0.01 + Math.random() * 0.03,
-          color: COLORS[Math.random() < 0.5 ? 0 : 1]
-        });
-      }
-    }
-
-    function draw() {
+    function draw(now) {
+      if (!t0) t0 = now;
       ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.blink += p.blinkSpeed;
-        if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5;
-        if (p.y < -5) p.y = H + 5; if (p.y > H + 5) p.y = -5;
-
-        // Cambio aleatorio de color ocasional.
-        if (Math.random() < 0.002) {
-          p.color = COLORS[Math.random() < 0.5 ? 0 : 1];
-        }
-
-        var alpha = p.base + Math.sin(p.blink) * 0.35;
-        if (alpha < 0) alpha = 0; if (alpha > 1) alpha = 1;
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = alpha;
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      efecto.draw(now - t0);
       ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
       if (running) rafId = requestAnimationFrame(draw);
     }
 
@@ -327,12 +532,40 @@
     function stop() { running = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
 
     size();
-    makeParticles();
+    efecto.init();
+    // Solo para pruebas: ?efecto=…&avance=N simula N cuadros antes de empezar.
+    var avance = parseInt(new URLSearchParams(window.location.search).get('avance'), 10) || 0;
+    for (var f = 0; f < Math.min(avance, 3000); f++) {
+      ctx.clearRect(0, 0, W, H);
+      efecto.draw(f * 16.7);
+    }
+    if (avance) t0 = -1 - avance * 16.7 + performance.now();
     start();
 
-    window.addEventListener('resize', function () { size(); makeParticles(); });
+    // En móvil, ocultar la barra de direcciones dispara 'resize' al hacer scroll:
+    // solo se reinicia el efecto si cambia el ancho.
+    window.addEventListener('resize', function () {
+      var anchoPrevio = W;
+      size();
+      if (W !== anchoPrevio) efecto.init();
+    });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop(); else start();
     });
+
+    // Selector de prototipo: solo visible si la URL trae ?efecto=…
+    if (param !== null) {
+      var nav = document.createElement('nav');
+      nav.className = 'efecto-selector';
+      nav.setAttribute('aria-label', 'Selector de efecto (prototipo)');
+      Object.keys(EFECTOS).forEach(function (clave) {
+        var a = document.createElement('a');
+        a.href = '?efecto=' + clave;
+        a.textContent = EFECTOS[clave].nombre;
+        if (clave === actual) a.setAttribute('aria-current', 'true');
+        nav.appendChild(a);
+      });
+      document.body.appendChild(nav);
+    }
   }
 })();
