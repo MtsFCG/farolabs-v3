@@ -260,7 +260,7 @@
   /* ======================
      Hero: fondo animado
      Efecto por defecto: luciérnagas. Para comparar alternativas (prototipo):
-       ?efecto=luciernagas | haz | orden | constelacion | red | mar
+       ?efecto=luciernagas | haz | orden | constelacion | red | gradual | mar
      Con ?efecto=… aparece además un selector flotante abajo a la izquierda.
      ====================== */
   var canvas = document.querySelector('[data-hero-canvas]');
@@ -560,6 +560,96 @@
           for (i = 0; i < P.length; i++) {
             ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 0.002 + this.n[i].f) * (1 - k) + 0.3 * k;
             ctx.beginPath(); ctx.arc(P[i].x, P[i].y, this.n[i].r + k * 0.6, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      },
+
+      /* 6. Constelación al orden (gradual): como «Red en orden», pero cada nodo
+            se ordena a su tiempo, de izquierda a derecha. Un enlace ordenado
+            solo aparece cuando sus dos nodos ya llegaron, y crece de uno al
+            otro: no hay líneas largas cruzando la pantalla. */
+      gradual: {
+        nombre: 'Constelación al orden',
+        init: function () {
+          EFECTOS.red.init.call(this);
+          for (var i = 0; i < this.n.length; i++) {
+            var p = this.n[i];
+            // Retardo según la columna (con algo de azar): el orden avanza como una ola.
+            p.d = (p.col / (this.cols - 1)) * 0.7 + rand(0, 0.08);
+          }
+        },
+        draw: function (t) {
+          // Ciclo de 26 s: caos (0-4) → ordenándose (4-13) → orden (13-20) → dispersión (20-26).
+          var c = (t / 1000) % 26, i, j, a, b, p;
+          var K = [], P = [];
+          for (i = 0; i < this.n.length; i++) {
+            p = this.n[i];
+            var k;
+            if (c < 4) k = 0;
+            else if (c < 13) k = smooth(((c - 4) / 9 - p.d) / 0.22);
+            else if (c < 20) k = 1;
+            else k = 1 - smooth(((c - 20) / 6 - (0.78 - p.d)) / 0.22);   // el último en llegar sale primero
+            p.x += p.vx * (1 - k); p.y += p.vy * (1 - k);                   // ordenado, deja de derivar
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            K.push(k);
+            P.push({ x: p.x + (p.tx - p.x) * k, y: p.y + (p.ty - p.y) * k });
+          }
+
+          ctx.lineWidth = 1;
+          // Constelación: solo entre nodos aún libres, y solo si están cerca.
+          ctx.strokeStyle = BLANCO;
+          for (i = 0; i < P.length; i++) {
+            if (K[i] > 0.6) continue;
+            for (j = i + 1; j < P.length; j++) {
+              if (K[j] > 0.6) continue;
+              var dist = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+              if (dist < this.dmax) {
+                ctx.globalAlpha = (1 - dist / this.dmax) * 0.35 * (1 - Math.max(K[i], K[j]) / 0.6);
+                ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke();
+              }
+            }
+          }
+
+          // Enlaces ordenados: crecen desde un nodo hacia el otro cuando ambos llegaron.
+          ctx.strokeStyle = '#9DB2F2';
+          var enlace = function (ia, ib) {
+            var g = smooth((Math.min(K[ia], K[ib]) - 0.8) / 0.2);
+            if (g <= 0) return;
+            ctx.globalAlpha = 0.45 * g;
+            ctx.beginPath();
+            ctx.moveTo(P[ia].x, P[ia].y);
+            ctx.lineTo(P[ia].x + (P[ib].x - P[ia].x) * g, P[ia].y + (P[ib].y - P[ia].y) * g);
+            ctx.stroke();
+          };
+          for (i = 0; i < this.n.length; i++) {
+            a = this.n[i];
+            if (a.col < this.cols - 1) enlace(i, i + 1);
+            if (a.row < this.rows - 1 && (a.col + a.row) % 3 === 1) enlace(i, i + this.cols);
+          }
+
+          // Pulsos: solo en las filas que ya están completamente ordenadas.
+          for (var r = 0; r < this.rows; r++) {
+            var filaK = 1;
+            for (j = 0; j < this.cols; j++) filaK = Math.min(filaK, K[r * this.cols + j]);
+            if (filaK < 0.99) continue;
+            var prog = ((t / 1000) * 0.12 + r * 0.37) % 1;
+            var seg = prog * (this.cols - 1), s0 = Math.floor(seg), fr = seg - s0;
+            a = P[r * this.cols + s0]; b = P[r * this.cols + Math.min(s0 + 1, this.cols - 1)];
+            var px = a.x + (b.x - a.x) * fr, py = a.y + (b.y - a.y) * fr;
+            var gr = ctx.createRadialGradient(px, py, 0, px, py, 10);
+            gr.addColorStop(0, 'rgba(255,255,255,0.9)');
+            gr.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = gr;
+            ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Nodos.
+          ctx.fillStyle = BLANCO;
+          for (i = 0; i < P.length; i++) {
+            ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 0.002 + this.n[i].f) * (1 - K[i]) + 0.3 * K[i];
+            ctx.beginPath(); ctx.arc(P[i].x, P[i].y, this.n[i].r + K[i] * 0.6, 0, Math.PI * 2); ctx.fill();
           }
         }
       },
