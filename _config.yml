@@ -1,0 +1,19 @@
+# Configuración de GitHub Pages (Jekyll).
+#
+# GitHub Pages publica TODO lo que está en la raíz del repo. Esta lista evita
+# que los archivos internos queden accesibles en https://farolabs.pro/…
+#
+# REGLA: todo archivo o carpeta nuevo que NO sea parte del sitio (documentación,
+# notas, scripts, backend) debe agregarse aquí en el mismo Pull Request.
+# Los nombres que empiezan con "." o "_" (como .github/) Jekyll ya los ignora.
+exclude:
+  # Documentación y reglas de trabajo
+  - SPEC.md
+  - README.md
+  - CONTRIBUTING.md
+  - AGENTS.md
+  - CLAUDE.md
+  # Código que no es del sitio
+  - backend/
+  # Archivos locales no versionados (por si se suben por error)
+  - favicon.png
