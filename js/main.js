@@ -235,7 +235,8 @@
       if (submitBtn) { submitBtn.disabled = true; submitBtn.classList.add('loading'); }
       if (statusEl) { statusEl.textContent = 'Enviando…'; statusEl.className = 'form__status'; }
 
-      var payload = Object.assign({ fecha: new Date().toISOString() }, res.data);
+      // La fecha y hora las pone el servidor (Apps Script), en hora de Chile.
+      var payload = res.data;
 
       fetch(ENDPOINT, {
         method: 'POST',
