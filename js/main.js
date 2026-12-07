@@ -263,12 +263,10 @@
      acomodan en una red de flujos (el proceso ordenado); pulsos de luz
      recorren las filas completas transmitiendo «FAROLABS» en morse (la
      automatización). Luego se dispersa y el ciclo se repite.
-     Los otros prototipos que se compararon están en el tag de git
+     Para no competir con el texto, la red ordenada va en baja intensidad y
+     el efecto se desvanece en un óvalo detrás del título y el subtítulo.
+     Los prototipos que se compararon están en el tag de git
      `prototipo-efectos-hero` (ver SPEC.md).
-
-     PROTOTIPO (convivencia con el texto): ?variante=
-       original | intensidad | velo | despejada | derecha | desenfoque
-     Con ?variante=… aparece un selector flotante abajo a la izquierda.
      ====================== */
   var canvas = document.querySelector('[data-hero-canvas]');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -283,21 +281,8 @@
     var rand = function (a, b) { return a + Math.random() * (b - a); };
     var smooth = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
-    /* ---- Variantes (prototipo) ---- */
-    var VARIANTES = {
-      original:   { nombre: 'Original' },
-      intensidad: { nombre: '1. Menos intensidad', linea: 0.2, pulso: 0.65 },
-      velo:       { nombre: '2. Velo tras el texto' },
-      despejada:  { nombre: '3. Zona despejada' },
-      derecha:    { nombre: '4. Red a la derecha' },
-      desenfoque: { nombre: '5. Desenfoque' }
-    };
-    var paramV = new URLSearchParams(window.location.search).get('variante');
-    var variante = VARIANTES[paramV] ? paramV : 'original';
-    var V = VARIANTES[variante];
-    var ALFA_LINEA = V.linea || 0.45, ESCALA_PULSO = V.pulso || 1;
-    if (variante === 'velo') heroEl.classList.add('hero--velo');
-    if (variante === 'desenfoque') canvas.style.filter = 'blur(1.2px)';
+    var ALFA_LINEA = 0.2;     // opacidad de la red ordenada (baja: no compite con el texto)
+    var ESCALA_PULSO = 0.65;  // tamaño/brillo de los pulsos
 
     /* ---- Morse de «FAROLABS» (tiempos estándar: punto 1, raya 3,
        separación interna 1, entre letras 3, fin de palabra 7) ---- */
@@ -343,10 +328,6 @@
       var x0 = W * 0.06, x1 = W * 0.94, y0 = H * 0.18, y1 = H * 0.9;
       cols = movil ? 4 : 8;
       rows = movil ? 6 : 5;
-      if (variante === 'derecha') {
-        if (movil) { cols = 4; rows = 2; y0 = H * 0.8; y1 = H * 0.94; }
-        else { cols = 5; rows = 5; x0 = W * 0.56; }
-      }
       dmax = movil ? 110 : 150;
       nodos = [];
       for (var r = 0; r < rows; r++) {
@@ -440,8 +421,8 @@
         ctx.beginPath(); ctx.arc(P[i].x, P[i].y, nodos[i].r + K[i] * 0.6, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Variante «zona despejada»: borra suavemente el efecto detrás del texto.
-      if (variante === 'despejada' && zonaTexto) {
+      // Zona despejada: borra suavemente el efecto detrás del texto.
+      if (zonaTexto) {
         var cx = zonaTexto.x + zonaTexto.w / 2, cy = zonaTexto.y + zonaTexto.h / 2;
         var rx = zonaTexto.w * 0.75, ry = zonaTexto.h * 0.85;
         ctx.save();
@@ -472,10 +453,6 @@
 
     size();
     init();
-    // Solo para pruebas: &avance=N simula N cuadros antes de empezar.
-    var avance = parseInt(new URLSearchParams(window.location.search).get('avance'), 10) || 0;
-    for (var f = 0; f < Math.min(avance, 3000); f++) { ctx.clearRect(0, 0, W, H); dibujar(f * 16.7); }
-    if (avance) t0 = performance.now() - avance * 16.7 - 1;
     start();
 
     // En móvil, ocultar la barra de direcciones dispara 'resize' al hacer scroll:
@@ -488,20 +465,5 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop(); else start();
     });
-
-    // Selector de prototipo: solo visible si la URL trae ?variante=…
-    if (paramV !== null) {
-      var nav = document.createElement('nav');
-      nav.className = 'efecto-selector';
-      nav.setAttribute('aria-label', 'Selector de variante (prototipo)');
-      Object.keys(VARIANTES).forEach(function (clave) {
-        var el = document.createElement('a');
-        el.href = '?variante=' + clave;
-        el.textContent = VARIANTES[clave].nombre;
-        if (clave === variante) el.setAttribute('aria-current', 'true');
-        nav.appendChild(el);
-      });
-      document.body.appendChild(nav);
-    }
   }
 })();

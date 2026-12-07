@@ -221,32 +221,26 @@ input, select, textarea { font: inherit; border: none; outline: none; }
 .hero__faro-img { width: 288px; height: auto; display: block; }
 .hero__faro-light {
   position: absolute;
-  top: 8%;
-  left: 50%;
-  transform: translateX(-50%);
+  /* Centro de la linterna en el dibujo: 50,7 % del ancho, 12,1 % del alto. */
+  top: 12.1%;
+  left: 50.7%;
+  transform: translate(-50%, -50%);
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--color-faro);
   box-shadow: 0 0 12px 4px var(--color-faro);
-  animation: morse-farolabs 6s steps(1, end) infinite;
+  animation: morse-farolabs 9.68s steps(1, end) infinite;
   animation-play-state: paused;
 }
 .hero.is-open .hero__faro-light { animation-play-state: running; }
 @keyframes morse-farolabs {
-  0%, 5%, 10% { opacity: 1; } 7% { opacity: 0.15; }
-  15%, 20% { opacity: 1; } 17% { opacity: 0.15; }
-  25% { opacity: 1; } 27% { opacity: 0.15; }
-  30%, 35% { opacity: 1; } 32% { opacity: 0.15; }
-  40% { opacity: 1; } 42% { opacity: 0.15; }
-  45%, 50% { opacity: 1; } 47% { opacity: 0.15; }
-  55% { opacity: 1; } 57% { opacity: 0.15; }
-  60%, 65% { opacity: 1; } 62% { opacity: 0.15; }
-  70% { opacity: 1; } 72% { opacity: 0.15; }
-  75%, 80% { opacity: 1; } 77% { opacity: 0.15; }
-  85% { opacity: 1; } 87% { opacity: 0.15; }
-  90%, 95% { opacity: 1; } 92% { opacity: 0.15; }
-  100% { opacity: 1; }
+  /* «FAROLABS» en morse estándar: ..-. .- .-. --- .-.. .- -... ...
+     Unidad 110 ms (88 unidades = 9,68 s): punto 1, raya 3, separación
+     interna 1, entre letras 3, fin de palabra 7. Mismo ritmo que los
+     pulsos del fondo animado (js/main.js, MORSE_UNIDAD). */
+  0%, 2.27%, 4.55%, 9.09%, 13.64%, 15.91%, 22.73%, 25%, 29.55%, 34.09%, 38.64%, 43.18%, 50%, 52.27%, 56.82%, 59.09%, 63.64%, 65.91%, 72.73%, 77.27%, 79.55%, 81.82%, 86.36%, 88.64%, 90.91% { opacity: 1; }
+  1.14%, 3.41%, 7.95%, 10.23%, 14.77%, 19.32%, 23.86%, 28.41%, 30.68%, 37.5%, 42.05%, 46.59%, 51.14%, 55.68%, 57.95%, 60.23%, 64.77%, 69.32%, 76.14%, 78.41%, 80.68%, 82.95%, 87.5%, 89.77%, 92.05% { opacity: 0.15; }
 }
 
 /* Texto de la izquierda: la transición vive en el estado base para que
@@ -534,24 +528,3 @@ textarea.form__input {
   .bitacora__entrada { transition: none; }
   .bitacora__entrada:hover { transform: none; }
 }
-
-/* ========================================
-   PROTOTIPO: variantes de convivencia texto/fondo (?variante=…)
-   Quitar al elegir la variante final.
-   ======================================== */
-.hero--velo .hero__overlay {
-  background: linear-gradient(90deg, rgba(26,26,26,0.88) 0%, rgba(26,26,26,0.8) 35%, rgba(26,26,26,0.55) 70%);
-}
-@media (max-width: 767px) {
-  .hero--velo .hero__overlay { background: rgba(26,26,26,0.75); }
-}
-.efecto-selector {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 1000;
-  display: flex; flex-wrap: wrap; gap: 0.25rem; max-width: calc(100vw - 2rem);
-  padding: 0.4rem; background: rgba(26,26,26,0.85); border: 1px solid var(--color-gris);
-}
-.efecto-selector a {
-  color: var(--color-blanco); font-size: 0.8rem; padding: 0.35rem 0.6rem; text-decoration: none;
-}
-.efecto-selector a:hover { background: rgba(255,255,255,0.12); }
-.efecto-selector a[aria-current] { background: var(--color-indigo); }

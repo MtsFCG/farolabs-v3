@@ -131,9 +131,13 @@ sitio (la sección `#contacto` fue eliminada).
 - `assets/brand/faro.svg`: silueta de faro trazada (potrace), relleno blanco,
   traída del proyecto `farolabs` original (`src/assets/lighthouse.svg`).
 - En el hero mide 288px de ancho (agrandado 120% respecto al placeholder).
-- Luz morse: círculo `.hero__faro-light` (blanco + glow) superpuesto sobre la
-  linterna, animado con keyframe `morse-farolabs` (parpadeo opacidad, no cambia
-  color ni tamaño). Morse de "farolabs": `..-. .- .-. --- .-.. .- -... ...`.
+- Luz morse: círculo `.hero__faro-light` (blanco + glow) centrado en la
+  linterna (`top: 12.1%; left: 50.7%; transform: translate(-50%, -50%)`; la
+  linterna no está en el centro exacto del dibujo). Keyframe `morse-farolabs`
+  (parpadeo de opacidad, no cambia color ni tamaño) con morse estándar de
+  "FAROLABS" `..-. .- .-. --- .-.. .- -... ...`: unidad 110 ms, punto 1,
+  raya 3, separación interna 1, entre letras 3, fin de palabra 7
+  (88 unidades = 9,68 s). Mismo ritmo que los pulsos del fondo animado.
 - Regla de marca: el faro es de **un solo color (blanco)** y **una sola
   dimensión** (tamaño fijo).
 - **Favicon** (`favicon.svg`): recorte cuadrado de la cúpula del faro
@@ -159,17 +163,25 @@ sitio (la sección `#contacto` fue eliminada).
 ### 2.5 Fondo animado «Constelación al orden»
 - `<canvas class="hero__canvas" data-hero-canvas>` detrás del overlay; código
   en `js/main.js` (bloque «Hero: fondo animado»).
-- Cuenta la propuesta del sitio en un ciclo de 26 s:
+- Cuenta la propuesta del sitio en un ciclo de 30 s:
   1. **Constelación (0–4 s):** puntos libres que derivan, unidos por líneas
      tenues solo entre vecinos cercanos.
   2. **Ordenándose (4–13 s):** los puntos llegan a su lugar en una red de
      flujos, de izquierda a derecha como una ola. Un enlace de la red solo
      aparece cuando sus dos puntos llegaron y crece de uno al otro (nunca hay
      líneas largas cruzando la pantalla).
-  3. **Orden (13–20 s):** red completa (filas horizontales + algunos enlaces
-     verticales); pulsos de luz recorren las filas completas (automatización).
-  4. **Dispersión (20–26 s):** se desarma en orden inverso.
+  3. **Orden (13–24 s):** red completa (filas horizontales + algunos enlaces
+     verticales); pulsos de luz recorren las filas completas y transmiten
+     «FAROLABS» en morse, al unísono (mismo ritmo que la luz del faro, §2.2).
+     Dura 11 s para que alcance la palabra completa (9,68 s).
+  4. **Dispersión (24–30 s):** se desarma en orden inverso.
 - Red: 8×5 puntos en escritorio, 4×6 en móvil. Colores: blanco y `#9DB2F2`.
+- Convivencia con el texto (para que no haga ruido visual tras el título):
+  - Red ordenada en baja intensidad (líneas al 20 %, pulsos al 65 %).
+  - Zona despejada: el efecto se desvanece en un óvalo suave alrededor de
+    `.hero__intro-text` (título + subtítulo + botón).
+  - Se compararon además: velo oscuro tras el texto, red solo a la derecha y
+    desenfoque (commit `ab39565`, selector `?variante=…`).
 - Con `prefers-reduced-motion: reduce` no se dibuja (CSS oculta el canvas y el
   JS no arranca). Se pausa con la pestaña oculta. Solo se reinicia si cambia
   el ancho (en móvil, el scroll dispara `resize`).
