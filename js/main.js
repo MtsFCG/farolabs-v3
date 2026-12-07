@@ -51,7 +51,7 @@
       hero.classList.remove('is-settled');
       hero.classList.toggle('is-open', open);
       helpToggle.setAttribute('aria-expanded', String(open));
-      helpToggle.textContent = open ? 'Cerrar ✕' : 'Necesito ayuda';
+      helpToggle.textContent = open ? 'Cerrar ×' : 'Necesito ayuda';
       if (open) {
         settleTimer = setTimeout(function () {
           hero.classList.add('is-settled');

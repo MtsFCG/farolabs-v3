@@ -318,7 +318,7 @@ input, select, textarea { font: inherit; border: none; outline: none; }
 /* Escritorio: el panel crece y empuja el texto; el título se desvanece y aparece el faro */
 @media (min-width: 768px) {
   .hero__inner { transition: grid-template-columns var(--hero-dur) var(--hero-ease); }
-  .hero.is-open .hero__inner { grid-template-columns: 0.85fr 1.15fr; }
+  .hero.is-open .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .hero.is-open .hero__intro-text {
     opacity: 0;
     visibility: hidden;
@@ -521,7 +521,7 @@ textarea.form__input {
    Responsive
    ======================================== */
 @media (min-width: 768px) {
-  .hero__inner { grid-template-columns: 1fr 0.4fr; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr); }
   /* Justificado solo en escritorio; los guiones evitan huecos entre palabras. */
   .bitacora__intro-texto,
   .bitacora__texto,
