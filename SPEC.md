@@ -134,7 +134,9 @@ sitio (la sección `#contacto` fue eliminada).
 - `assets/brand/faro.svg`: silueta de faro trazada (potrace), relleno blanco,
   traída del proyecto `farolabs` original (`src/assets/lighthouse.svg`).
 - En el hero mide 288px de ancho (agrandado 120% respecto al placeholder).
-- Luz morse: círculo `.hero__faro-light` (blanco + glow) centrado en la
+- Luz morse: resplandor `.hero__faro-light` de 26px, blanco, hecho con un
+  degradé radial desenfocado (`filter: blur(1.2px)`) más un halo suave. Sin
+  disco sólido ni borde nítido: deja ver los vidrios de la linterna. Centrado en la
   linterna (`top: 12.1%; left: 50.7%; transform: translate(-50%, -50%)`; la
   linterna no está en el centro exacto del dibujo). Keyframe `morse-farolabs`
   (parpadeo de opacidad, no cambia color ni tamaño) con morse estándar de
