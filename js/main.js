@@ -258,16 +258,25 @@
   }
 
   /* ======================
-     Hero: fondo animado (luciérnagas blanco/azul)
+     Hero: fondo animado «Constelación al orden»
+     Puntos libres unidos como constelación que, de izquierda a derecha, se
+     acomodan en una red de flujos (el proceso ordenado); pulsos de luz
+     recorren las filas completas (la automatización). Luego se dispersa
+     y el ciclo se repite.
+     Los otros prototipos que se compararon están en el tag de git
+     `prototipo-efectos-hero` (ver SPEC.md).
      ====================== */
   var canvas = document.querySelector('[data-hero-canvas]');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var ctx = canvas.getContext('2d');
     var heroEl = document.querySelector('.hero');
-    var particles = [];
-    var W = 0, H = 0, rafId = null, running = true;
+    var W = 0, H = 0, rafId = null, running = true, t0 = 0;
+    var BLANCO = '#FFFFFF', AZUL_LINEA = '#9DB2F2';
+    var nodos = [], cols = 0, rows = 0, dmax = 0;
 
-    var COLORS = ['#FFFFFF', '#1034A6']; // blanco y azul egipcio
+    var isMobile = function () { return window.matchMedia('(max-width: 767px)').matches; };
+    var rand = function (a, b) { return a + Math.random() * (b - a); };
+    var smooth = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
     function size() {
       if (!heroEl) return;
@@ -279,46 +288,104 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function makeParticles() {
-      // Menos partículas en móvil para cuidar el rendimiento.
-      var count = window.matchMedia('(max-width: 767px)').matches ? 22 : 50;
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 1.2 + Math.random() * 1.8,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
-          base: 0.3 + Math.random() * 0.5,
-          blink: Math.random() * Math.PI * 2,
-          blinkSpeed: 0.01 + Math.random() * 0.03,
-          color: COLORS[Math.random() < 0.5 ? 0 : 1]
-        });
+    function init() {
+      cols = isMobile() ? 4 : 8;
+      rows = isMobile() ? 6 : 5;
+      dmax = isMobile() ? 110 : 150;
+      nodos = [];
+      var x0 = W * 0.06, x1 = W * 0.94, y0 = H * 0.18, y1 = H * 0.9;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          nodos.push({
+            x: Math.random() * W, y: Math.random() * H,          // posición libre (deriva)
+            vx: rand(-0.35, 0.35), vy: rand(-0.35, 0.35),
+            tx: x0 + (x1 - x0) * c / (cols - 1),                  // posición en la red
+            ty: y0 + (y1 - y0) * r / (rows - 1),
+            r: rand(1.2, 2.2), row: r, col: c, f: rand(0, 6),
+            d: (c / (cols - 1)) * 0.7 + rand(0, 0.08)             // retardo: el orden avanza como ola
+          });
+        }
       }
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.blink += p.blinkSpeed;
-        if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5;
-        if (p.y < -5) p.y = H + 5; if (p.y > H + 5) p.y = -5;
-
-        // Cambio aleatorio de color ocasional.
-        if (Math.random() < 0.002) {
-          p.color = COLORS[Math.random() < 0.5 ? 0 : 1];
-        }
-
-        var alpha = p.base + Math.sin(p.blink) * 0.35;
-        if (alpha < 0) alpha = 0; if (alpha > 1) alpha = 1;
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = alpha;
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+    function dibujar(t) {
+      // Ciclo de 26 s: constelación (0-4) → ordenándose (4-13) → orden (13-20) → dispersión (20-26).
+      var c = (t / 1000) % 26, i, j, a, b, p, k;
+      var K = [], P = [];
+      for (i = 0; i < nodos.length; i++) {
+        p = nodos[i];
+        if (c < 4) k = 0;
+        else if (c < 13) k = smooth(((c - 4) / 9 - p.d) / 0.22);
+        else if (c < 20) k = 1;
+        else k = 1 - smooth(((c - 20) / 6 - (0.78 - p.d)) / 0.22);   // el último en llegar sale primero
+        p.x += p.vx * (1 - k); p.y += p.vy * (1 - k);
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        K.push(k);
+        P.push({ x: p.x + (p.tx - p.x) * k, y: p.y + (p.ty - p.y) * k });
       }
+
+      ctx.lineWidth = 1;
+      // Constelación: solo entre puntos aún libres y cercanos (sin líneas largas).
+      ctx.strokeStyle = BLANCO;
+      for (i = 0; i < P.length; i++) {
+        if (K[i] > 0.6) continue;
+        for (j = i + 1; j < P.length; j++) {
+          if (K[j] > 0.6) continue;
+          var dist = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+          if (dist < dmax) {
+            ctx.globalAlpha = (1 - dist / dmax) * 0.35 * (1 - Math.max(K[i], K[j]) / 0.6);
+            ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke();
+          }
+        }
+      }
+
+      // Enlaces de la red: crecen de un punto al otro cuando ambos llegaron.
+      ctx.strokeStyle = AZUL_LINEA;
+      function enlace(ia, ib) {
+        var g = smooth((Math.min(K[ia], K[ib]) - 0.8) / 0.2);
+        if (g <= 0) return;
+        ctx.globalAlpha = 0.45 * g;
+        ctx.beginPath();
+        ctx.moveTo(P[ia].x, P[ia].y);
+        ctx.lineTo(P[ia].x + (P[ib].x - P[ia].x) * g, P[ia].y + (P[ib].y - P[ia].y) * g);
+        ctx.stroke();
+      }
+      for (i = 0; i < nodos.length; i++) {
+        a = nodos[i];
+        if (a.col < cols - 1) enlace(i, i + 1);
+        if (a.row < rows - 1 && (a.col + a.row) % 3 === 1) enlace(i, i + cols);
+      }
+
+      // Pulsos: solo en filas completamente ordenadas.
+      for (var r = 0; r < rows; r++) {
+        var filaK = 1;
+        for (j = 0; j < cols; j++) filaK = Math.min(filaK, K[r * cols + j]);
+        if (filaK < 0.99) continue;
+        var prog = ((t / 1000) * 0.12 + r * 0.37) % 1;
+        var seg = prog * (cols - 1), s0 = Math.floor(seg), fr = seg - s0;
+        a = P[r * cols + s0]; b = P[r * cols + Math.min(s0 + 1, cols - 1)];
+        var px = a.x + (b.x - a.x) * fr, py = a.y + (b.y - a.y) * fr;
+        var gr = ctx.createRadialGradient(px, py, 0, px, py, 10);
+        gr.addColorStop(0, 'rgba(255,255,255,0.9)');
+        gr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = gr;
+        ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Puntos.
+      ctx.fillStyle = BLANCO;
+      for (i = 0; i < P.length; i++) {
+        ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 0.002 + nodos[i].f) * (1 - K[i]) + 0.3 * K[i];
+        ctx.beginPath(); ctx.arc(P[i].x, P[i].y, nodos[i].r + K[i] * 0.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function draw(now) {
+      if (!t0) t0 = now;
+      ctx.clearRect(0, 0, W, H);
+      dibujar(now - t0);
       ctx.globalAlpha = 1;
       if (running) rafId = requestAnimationFrame(draw);
     }
@@ -327,10 +394,16 @@
     function stop() { running = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
 
     size();
-    makeParticles();
+    init();
     start();
 
-    window.addEventListener('resize', function () { size(); makeParticles(); });
+    // En móvil, ocultar la barra de direcciones dispara 'resize' al hacer scroll:
+    // solo se reinicia si cambia el ancho.
+    window.addEventListener('resize', function () {
+      var anchoPrevio = W;
+      size();
+      if (W !== anchoPrevio) init();
+    });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop(); else start();
     });
