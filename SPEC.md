@@ -156,6 +156,29 @@ sitio (la sección `#contacto` fue eliminada).
 - `Escape` cierra el panel.
 - Link "Contacto" (`data-help-open`) llama `setOpen(true)` y previene el scroll.
 
+### 2.5 Fondo animado «Constelación al orden»
+- `<canvas class="hero__canvas" data-hero-canvas>` detrás del overlay; código
+  en `js/main.js` (bloque «Hero: fondo animado»).
+- Cuenta la propuesta del sitio en un ciclo de 26 s:
+  1. **Constelación (0–4 s):** puntos libres que derivan, unidos por líneas
+     tenues solo entre vecinos cercanos.
+  2. **Ordenándose (4–13 s):** los puntos llegan a su lugar en una red de
+     flujos, de izquierda a derecha como una ola. Un enlace de la red solo
+     aparece cuando sus dos puntos llegaron y crece de uno al otro (nunca hay
+     líneas largas cruzando la pantalla).
+  3. **Orden (13–20 s):** red completa (filas horizontales + algunos enlaces
+     verticales); pulsos de luz recorren las filas completas (automatización).
+  4. **Dispersión (20–26 s):** se desarma en orden inverso.
+- Red: 8×5 puntos en escritorio, 4×6 en móvil. Colores: blanco y `#9DB2F2`.
+- Con `prefers-reduced-motion: reduce` no se dibuja (CSS oculta el canvas y el
+  JS no arranca). Se pausa con la pestaña oculta. Solo se reinicia si cambia
+  el ancho (en móvil, el scroll dispara `resize`).
+- **Historial:** reemplazó a las «luciérnagas» (dic. 2026). Los 7 prototipos
+  comparados (luciérnagas, haz del faro, del caos al orden, constelación, red
+  en orden, constelación al orden y mar nocturno), con su selector
+  `?efecto=…`, quedan en el tag de git `prototipo-efectos-hero`:
+  `git checkout prototipo-efectos-hero` y abrir `/?efecto=haz`.
+
 ---
 
 ## 3. Formulario Estático con Backend en Google Sheets
