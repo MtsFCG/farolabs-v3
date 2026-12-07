@@ -253,8 +253,7 @@ sitio (la sección `#contacto` fue eliminada).
   "contacto": "string (email)",
   "descripcion": "string",
   "urgencia": "baja|media|alta|critica",
-  "consentimiento": true,
-  "fecha": "ISO string autogenerado por el frontend"
+  "consentimiento": true
 }
 ```
 
@@ -265,6 +264,9 @@ Fecha     Nombre  Contacto       Descripción     Urgencia     Consentimiento
 ```
 - Cabeceras se crean solas la primera vez si la primera fila está vacía.
 - `consentimiento` se guarda como "Sí"/"No".
+- `Fecha` la pone el Apps Script con la hora del servidor en
+  `America/Santiago`, formato `yyyy-MM-dd HH:mm:ss`. El frontend no envía
+  fecha: un ISO en UTC quedaba 3–4 horas adelantado respecto de Chile.
 - El Apps Script de referencia está en `backend/apps-script.js` (con placeholder
   de `SHEET_ID`; el script real en Google usa el ID explícito de la hoja).
 
