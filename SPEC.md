@@ -120,11 +120,14 @@ sitio (la sección `#contacto` fue eliminada).
   + CTA "Conoce la Bitácora" (apunta a `#valores`).
 - **Columna derecha (`hero__panel`):** arranca angosta mostrando solo el botón
   "Necesito ayuda". Al activarlo, el panel **empuja** (la columna crece de
-  angosta a ancha: `1fr 0.4fr` → `0.85fr 1.15fr`) y revela los 5 campos.
+  angosta a ancha: `minmax(0, 1fr) minmax(0, 0.4fr)` → `minmax(0, 1fr)
+  minmax(0, 1fr)`) y revela los 5 campos. El `minmax(0, …)` es obligatorio:
+  sin él, el ancho mínimo del título frena la transición a medio camino y el
+  panel da un tirón (se angosta y vuelve a ensancharse).
 - Al abrir, el texto de la columna izquierda se **desvanece** (`opacity: 0` +
   `visibility: hidden`, no `display:none`) y aparece el **faro real** centrado
   (absolute, `top: 10%`, centrado horizontal) con fade-in de 0.4s.
-- El botón "Necesito ayuda" se transforma en "Cerrar ✕" (esquina superior
+- El botón "Necesito ayuda" se transforma en "Cerrar ×" (esquina superior
   derecha del panel, estilo ghost gris, mismo nivel que la etiqueta "Nombre").
 
 ### 2.2 Faro (real, del proyecto farolabs original)
@@ -149,7 +152,9 @@ sitio (la sección `#contacto` fue eliminada).
 - Al clic, el formulario se despliega en bloque completo debajo del texto.
 - El faro aparece como encabezado del formulario al abrir, **pegado al borde
   derecho** (`right: 0`).
-- El botón se vuelve "Cerrar ✕".
+- El botón se vuelve "Cerrar ×". Usar «×» (U+00D7, incluido en Montserrat),
+  no «✕» (U+2715): ese glifo no está en la fuente y el navegador pierde
+  ~70 ms buscándolo en otra justo al hacer clic, lo que congela la apertura.
 - El link "Contacto" del menú también abre el formulario (cierra el menú móvil
   si está abierto).
 
