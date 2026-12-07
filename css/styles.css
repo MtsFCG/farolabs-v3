@@ -225,11 +225,14 @@ input, select, textarea { font: inherit; border: none; outline: none; }
   top: 12.1%;
   left: 50.7%;
   transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
+  /* Resplandor sin borde: degradé radial desenfocado (sin disco sólido, deja
+     ver los vidrios de la linterna) y un halo que se abre hacia afuera. */
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: var(--color-faro);
-  box-shadow: 0 0 12px 4px var(--color-faro);
+  background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0.9) 20%, rgba(255,255,255,0.45) 45%, rgba(255,255,255,0) 70%);
+  box-shadow: 0 0 24px 2px rgba(255,255,255,0.35);
+  filter: blur(1.2px);
   animation: morse-farolabs 9.68s steps(1, end) infinite;
   animation-play-state: paused;
 }
