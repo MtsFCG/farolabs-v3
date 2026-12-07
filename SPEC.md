@@ -160,6 +160,24 @@ sitio (la sección `#contacto` fue eliminada).
 - `Escape` cierra el panel.
 - Link "Contacto" (`data-help-open`) llama `setOpen(true)` y previene el scroll.
 
+### 2.6 Carrusel «¿Te suena alguna de estas?» (panel abierto, solo escritorio)
+- Al abrir «Necesito ayuda», el faro sube (`top: 4%`) y debajo aparece un
+  carrusel con situaciones típicas de distintos rubros (`.ejemplos`, dentro de
+  `.hero__faro`; entra y sale con el mismo fundido que el faro).
+- Contenido en `js/ejemplos.js` (`window.FAROLABS_EJEMPLOS`, ~48 casos de ~30
+  rubros). Cada visita los muestra en orden aleatorio (Fisher-Yates).
+- **Regla de honestidad:** son ejemplos **ilustrativos**, no mensajes
+  recibidos ni testimonios. El título es «¿Te suena alguna de estas?» y cada
+  caso se rotula «Situación típica · <rubro>». No presentarlos como casos
+  reales ni agregar nombres de personas o empresas. Casos reales solo con
+  autorización explícita del cliente y anonimizados.
+- Avanza cada 7 s solo con el panel abierto y la pestaña visible; se pausa con
+  el mouse encima o con foco; botones ‹ › para navegar. Con
+  `prefers-reduced-motion` no avanza solo ni hace fundido.
+- Pantallas bajas (≤780px de alto): faro de 200px para que el carrusel quepa.
+- En móvil no se muestra (el formulario ocupa la pantalla).
+- Sin JS el carrusel queda oculto (`hidden`).
+
 ### 2.5 Fondo animado «Constelación al orden»
 - `<canvas class="hero__canvas" data-hero-canvas>` detrás del overlay; código
   en `js/main.js` (bloque «Hero: fondo animado»).

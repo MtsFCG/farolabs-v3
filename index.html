@@ -86,12 +86,25 @@
             </h1>
             <a href="#valores" class="btn btn--primary">Conoce la Bitácora</a>
           </div>
-          <!-- Icono del faro (blanco, una dimensión) mostrado al abrir el panel -->
-          <div class="hero__faro" data-hero-faro aria-hidden="true">
-            <span class="hero__faro-lighthouse">
+          <!-- Faro (blanco, una dimensión) + ejemplos, mostrados al abrir el panel -->
+          <div class="hero__faro" data-hero-faro>
+            <span class="hero__faro-lighthouse" aria-hidden="true">
               <img src="assets/brand/faro.svg" alt="" class="hero__faro-img" width="288" height="161">
               <span class="hero__faro-light" aria-hidden="true"></span>
             </span>
+            <!-- Carrusel de situaciones típicas (ilustrativas, no testimonios).
+                 Contenido en js/ejemplos.js; solo escritorio. -->
+            <section class="ejemplos" data-ejemplos aria-label="Ejemplos de situaciones típicas" hidden>
+              <p class="ejemplos__titulo">¿Te suena alguna de estas?</p>
+              <figure class="ejemplos__item" data-ejemplos-item>
+                <p class="ejemplos__texto" data-ejemplos-texto></p>
+                <figcaption class="ejemplos__rubro" data-ejemplos-rubro></figcaption>
+              </figure>
+              <div class="ejemplos__controles">
+                <button type="button" class="ejemplos__btn" data-ejemplos-prev aria-label="Ejemplo anterior">&#8249;</button>
+                <button type="button" class="ejemplos__btn" data-ejemplos-next aria-label="Ejemplo siguiente">&#8250;</button>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -195,6 +208,7 @@
     </div>
   </footer>
 
+  <script src="js/ejemplos.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

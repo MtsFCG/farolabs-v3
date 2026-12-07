@@ -258,6 +258,72 @@
   }
 
   /* ======================
+     Carrusel «¿Te suena alguna de estas?» (bajo el faro, panel abierto)
+     Ejemplos ilustrativos en js/ejemplos.js, en orden aleatorio en cada
+     visita. Avanza solo mientras el panel está abierto; se pausa con el
+     mouse encima o con foco; sin avance automático con reduced-motion.
+     ====================== */
+  var ejemplosEl = document.querySelector('[data-ejemplos]');
+  var listaEjemplos = window.FAROLABS_EJEMPLOS;
+  if (ejemplosEl && listaEjemplos && listaEjemplos.length) {
+    var heroCar = document.querySelector('.hero');
+    var itemEl = ejemplosEl.querySelector('[data-ejemplos-item]');
+    var textoEl = ejemplosEl.querySelector('[data-ejemplos-texto]');
+    var rubroEl = ejemplosEl.querySelector('[data-ejemplos-rubro]');
+    var sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var INTERVALO_MS = 7000;
+
+    // Mezcla aleatoria (Fisher-Yates) de una copia de la lista.
+    var orden = listaEjemplos.slice();
+    for (var m = orden.length - 1; m > 0; m--) {
+      var n = Math.floor(Math.random() * (m + 1));
+      var tmp = orden[m]; orden[m] = orden[n]; orden[n] = tmp;
+    }
+    var actualEj = 0, pausado = false, cambioTimer = null;
+
+    function pintar(i) {
+      textoEl.textContent = orden[i].texto;
+      rubroEl.textContent = 'Situación típica · ' + orden[i].rubro;
+    }
+    function mostrar(i) {
+      actualEj = (i + orden.length) % orden.length;
+      if (sinMovimiento) { pintar(actualEj); return; }
+      clearTimeout(cambioTimer);
+      itemEl.classList.add('is-cambiando');
+      cambioTimer = setTimeout(function () {
+        pintar(actualEj);
+        itemEl.classList.remove('is-cambiando');
+      }, 300);
+    }
+
+    pintar(0);
+    ejemplosEl.hidden = false;
+
+    var reloj = null;
+    function reiniciarReloj() {
+      clearInterval(reloj);
+      if (sinMovimiento) return;
+      reloj = setInterval(function () {
+        if (!pausado && heroCar && heroCar.classList.contains('is-open') && !document.hidden) {
+          mostrar(actualEj + 1);
+        }
+      }, INTERVALO_MS);
+    }
+    reiniciarReloj();
+
+    ejemplosEl.querySelector('[data-ejemplos-prev]').addEventListener('click', function () {
+      mostrar(actualEj - 1); reiniciarReloj();
+    });
+    ejemplosEl.querySelector('[data-ejemplos-next]').addEventListener('click', function () {
+      mostrar(actualEj + 1); reiniciarReloj();
+    });
+    ejemplosEl.addEventListener('mouseenter', function () { pausado = true; });
+    ejemplosEl.addEventListener('mouseleave', function () { pausado = false; });
+    ejemplosEl.addEventListener('focusin', function () { pausado = true; });
+    ejemplosEl.addEventListener('focusout', function () { pausado = false; });
+  }
+
+  /* ======================
      Hero: fondo animado «Constelación al orden»
      Puntos libres unidos como constelación que, de izquierda a derecha, se
      acomodan en una red de flujos (el proceso ordenado); pulsos de luz
