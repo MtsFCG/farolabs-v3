@@ -261,22 +261,68 @@
      Hero: fondo animado «Constelación al orden»
      Puntos libres unidos como constelación que, de izquierda a derecha, se
      acomodan en una red de flujos (el proceso ordenado); pulsos de luz
-     recorren las filas completas (la automatización). Luego se dispersa
-     y el ciclo se repite.
+     recorren las filas completas transmitiendo «FAROLABS» en morse (la
+     automatización). Luego se dispersa y el ciclo se repite.
      Los otros prototipos que se compararon están en el tag de git
      `prototipo-efectos-hero` (ver SPEC.md).
+
+     PROTOTIPO (convivencia con el texto): ?variante=
+       original | intensidad | velo | despejada | derecha | desenfoque
+     Con ?variante=… aparece un selector flotante abajo a la izquierda.
      ====================== */
   var canvas = document.querySelector('[data-hero-canvas]');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var ctx = canvas.getContext('2d');
     var heroEl = document.querySelector('.hero');
+    var introEl = document.querySelector('.hero__intro-text');
     var W = 0, H = 0, rafId = null, running = true, t0 = 0;
     var BLANCO = '#FFFFFF', AZUL_LINEA = '#9DB2F2';
-    var nodos = [], cols = 0, rows = 0, dmax = 0;
+    var nodos = [], cols = 0, rows = 0, dmax = 0, zonaTexto = null;
 
     var isMobile = function () { return window.matchMedia('(max-width: 767px)').matches; };
     var rand = function (a, b) { return a + Math.random() * (b - a); };
     var smooth = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+
+    /* ---- Variantes (prototipo) ---- */
+    var VARIANTES = {
+      original:   { nombre: 'Original' },
+      intensidad: { nombre: '1. Menos intensidad', linea: 0.2, pulso: 0.65 },
+      velo:       { nombre: '2. Velo tras el texto' },
+      despejada:  { nombre: '3. Zona despejada' },
+      derecha:    { nombre: '4. Red a la derecha' },
+      desenfoque: { nombre: '5. Desenfoque' }
+    };
+    var paramV = new URLSearchParams(window.location.search).get('variante');
+    var variante = VARIANTES[paramV] ? paramV : 'original';
+    var V = VARIANTES[variante];
+    var ALFA_LINEA = V.linea || 0.45, ESCALA_PULSO = V.pulso || 1;
+    if (variante === 'velo') heroEl.classList.add('hero--velo');
+    if (variante === 'desenfoque') canvas.style.filter = 'blur(1.2px)';
+
+    /* ---- Morse de «FAROLABS» (tiempos estándar: punto 1, raya 3,
+       separación interna 1, entre letras 3, fin de palabra 7) ---- */
+    var MORSE_UNIDAD = 110;                                  // ms por unidad
+    var MORSE = (function () {
+      var letras = ['..-.', '.-', '.-.', '---', '.-..', '.-', '-...', '...'];
+      var tramos = [];                                        // [encendido?, unidades]
+      letras.forEach(function (l, i) {
+        l.split('').forEach(function (s, j) {
+          tramos.push([true, s === '.' ? 1 : 3]);
+          if (j < l.length - 1) tramos.push([false, 1]);
+        });
+        tramos.push([false, i < letras.length - 1 ? 3 : 7]);
+      });
+      return tramos;
+    })();
+    var MORSE_TOTAL = MORSE.reduce(function (s, tr) { return s + tr[1]; }, 0);   // 88 unidades
+    function morseEncendido(ms) {
+      var u = (ms / MORSE_UNIDAD) % MORSE_TOTAL;
+      for (var i = 0; i < MORSE.length; i++) {
+        if (u < MORSE[i][1]) return MORSE[i][0];
+        u -= MORSE[i][1];
+      }
+      return false;
+    }
 
     function size() {
       if (!heroEl) return;
@@ -286,14 +332,23 @@
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (introEl) {
+        var h = heroEl.getBoundingClientRect(), r = introEl.getBoundingClientRect();
+        zonaTexto = { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height };
+      }
     }
 
     function init() {
-      cols = isMobile() ? 4 : 8;
-      rows = isMobile() ? 6 : 5;
-      dmax = isMobile() ? 110 : 150;
-      nodos = [];
+      var movil = isMobile();
       var x0 = W * 0.06, x1 = W * 0.94, y0 = H * 0.18, y1 = H * 0.9;
+      cols = movil ? 4 : 8;
+      rows = movil ? 6 : 5;
+      if (variante === 'derecha') {
+        if (movil) { cols = 4; rows = 2; y0 = H * 0.8; y1 = H * 0.94; }
+        else { cols = 5; rows = 5; x0 = W * 0.56; }
+      }
+      dmax = movil ? 110 : 150;
+      nodos = [];
       for (var r = 0; r < rows; r++) {
         for (var c = 0; c < cols; c++) {
           nodos.push({
@@ -309,15 +364,16 @@
     }
 
     function dibujar(t) {
-      // Ciclo de 26 s: constelación (0-4) → ordenándose (4-13) → orden (13-20) → dispersión (20-26).
-      var c = (t / 1000) % 26, i, j, a, b, p, k;
+      // Ciclo de 30 s: constelación (0-4) → ordenándose (4-13) → orden (13-24) → dispersión (24-30).
+      // El orden dura 11 s para que alcance a transmitirse «FAROLABS» completo (9,7 s).
+      var c = (t / 1000) % 30, i, j, a, b, p, k;
       var K = [], P = [];
       for (i = 0; i < nodos.length; i++) {
         p = nodos[i];
         if (c < 4) k = 0;
         else if (c < 13) k = smooth(((c - 4) / 9 - p.d) / 0.22);
-        else if (c < 20) k = 1;
-        else k = 1 - smooth(((c - 20) / 6 - (0.78 - p.d)) / 0.22);   // el último en llegar sale primero
+        else if (c < 24) k = 1;
+        else k = 1 - smooth(((c - 24) / 6 - (0.78 - p.d)) / 0.22);   // el último en llegar sale primero
         p.x += p.vx * (1 - k); p.y += p.vy * (1 - k);
         if (p.x < 0 || p.x > W) p.vx *= -1;
         if (p.y < 0 || p.y > H) p.vy *= -1;
@@ -345,7 +401,7 @@
       function enlace(ia, ib) {
         var g = smooth((Math.min(K[ia], K[ib]) - 0.8) / 0.2);
         if (g <= 0) return;
-        ctx.globalAlpha = 0.45 * g;
+        ctx.globalAlpha = ALFA_LINEA * g;
         ctx.beginPath();
         ctx.moveTo(P[ia].x, P[ia].y);
         ctx.lineTo(P[ia].x + (P[ib].x - P[ia].x) * g, P[ia].y + (P[ib].y - P[ia].y) * g);
@@ -357,7 +413,9 @@
         if (a.row < rows - 1 && (a.col + a.row) % 3 === 1) enlace(i, i + cols);
       }
 
-      // Pulsos: solo en filas completamente ordenadas.
+      // Pulsos: recorren las filas completas y transmiten «FAROLABS» en morse,
+      // todos al unísono, desde que la red queda completa (13,3 s del ciclo).
+      var encendido = c >= 13.3 && morseEncendido((c - 13.3) * 1000);
       for (var r = 0; r < rows; r++) {
         var filaK = 1;
         for (j = 0; j < cols; j++) filaK = Math.min(filaK, K[r * cols + j]);
@@ -366,12 +424,13 @@
         var seg = prog * (cols - 1), s0 = Math.floor(seg), fr = seg - s0;
         a = P[r * cols + s0]; b = P[r * cols + Math.min(s0 + 1, cols - 1)];
         var px = a.x + (b.x - a.x) * fr, py = a.y + (b.y - a.y) * fr;
-        var gr = ctx.createRadialGradient(px, py, 0, px, py, 10);
-        gr.addColorStop(0, 'rgba(255,255,255,0.9)');
+        var radio = (encendido ? 11 : 5) * ESCALA_PULSO;
+        var gr = ctx.createRadialGradient(px, py, 0, px, py, radio);
+        gr.addColorStop(0, 'rgba(255,255,255,' + (encendido ? 0.95 : 0.25) * ESCALA_PULSO + ')');
         gr.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.globalAlpha = 1;
         ctx.fillStyle = gr;
-        ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, radio, 0, Math.PI * 2); ctx.fill();
       }
 
       // Puntos.
@@ -379,6 +438,24 @@
       for (i = 0; i < P.length; i++) {
         ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 0.002 + nodos[i].f) * (1 - K[i]) + 0.3 * K[i];
         ctx.beginPath(); ctx.arc(P[i].x, P[i].y, nodos[i].r + K[i] * 0.6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Variante «zona despejada»: borra suavemente el efecto detrás del texto.
+      if (variante === 'despejada' && zonaTexto) {
+        var cx = zonaTexto.x + zonaTexto.w / 2, cy = zonaTexto.y + zonaTexto.h / 2;
+        var rx = zonaTexto.w * 0.75, ry = zonaTexto.h * 0.85;
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = 1;
+        ctx.translate(cx, cy);
+        ctx.scale(rx, ry);
+        var m = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        m.addColorStop(0, 'rgba(0,0,0,1)');
+        m.addColorStop(0.6, 'rgba(0,0,0,0.9)');
+        m.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = m;
+        ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       }
     }
 
@@ -395,6 +472,10 @@
 
     size();
     init();
+    // Solo para pruebas: &avance=N simula N cuadros antes de empezar.
+    var avance = parseInt(new URLSearchParams(window.location.search).get('avance'), 10) || 0;
+    for (var f = 0; f < Math.min(avance, 3000); f++) { ctx.clearRect(0, 0, W, H); dibujar(f * 16.7); }
+    if (avance) t0 = performance.now() - avance * 16.7 - 1;
     start();
 
     // En móvil, ocultar la barra de direcciones dispara 'resize' al hacer scroll:
@@ -407,5 +488,20 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop(); else start();
     });
+
+    // Selector de prototipo: solo visible si la URL trae ?variante=…
+    if (paramV !== null) {
+      var nav = document.createElement('nav');
+      nav.className = 'efecto-selector';
+      nav.setAttribute('aria-label', 'Selector de variante (prototipo)');
+      Object.keys(VARIANTES).forEach(function (clave) {
+        var el = document.createElement('a');
+        el.href = '?variante=' + clave;
+        el.textContent = VARIANTES[clave].nombre;
+        if (clave === variante) el.setAttribute('aria-current', 'true');
+        nav.appendChild(el);
+      });
+      document.body.appendChild(nav);
+    }
   }
 })();
