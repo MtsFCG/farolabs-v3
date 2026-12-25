@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo certificar tu empresa ante el SII — Farolabs</title>
+  <meta name="description" content="Guía paso a paso para certificar tu empresa ante el SII y emitir boletas y facturas electrónicas con Farolabs: etapas, responsables y qué tener listo.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://farolabs.pro/certificacion-sii.html">
+  <meta property="og:title" content="Cómo certificar tu empresa ante el SII — Farolabs">
+  <meta property="og:description" content="Etapas, responsables y qué tener listo para emitir boletas y facturas electrónicas.">
+  <meta property="og:site_name" content="Farolabs">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://farolabs.pro/certificacion-sii.html">
+  <meta property="og:image" content="https://farolabs.pro/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Farolabs — Consultoría de procesos y automatización de extremo a extremo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://farolabs.pro/assets/brand/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="header">
+    <div class="header__inner container">
+      <a href="./" class="header__logo" aria-label="Farolabs — inicio">
+        <img src="assets/brand/faro-indigo.svg" alt="Farolabs" height="22" class="header__logo-icon" loading="eager">
+        <span class="header__logo-text">FAROLABS</span>
+      </a>
+      <button class="header__menu-btn" aria-label="Abrir menú" aria-expanded="false" data-menu-btn>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="header__nav" role="navigation" aria-label="Navegación principal" data-menu>
+        <ul class="header__nav-list">
+          <li><a href="./#hero" class="header__nav-link">Inicio</a></li>
+          <li><a href="./#valores" class="header__nav-link">Bitácora</a></li>
+          <li><a href="certificacion-sii.html" class="header__nav-link" aria-current="page">Factura electrónica</a></li>
+          <li><a href="./#hero" class="header__nav-link" data-help-open>Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Íconos de responsable (uno por rol; el texto siempre los acompaña) -->
+  <svg width="0" height="0" class="guia__sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-persona" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.6 2.7-6 6-6s6 2.4 6 6z"/></symbol>
+    <symbol id="i-engranaje" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7 1h2l.4 2 1.4.6 1.7-1.1 1.4 1.4-1.1 1.7.6 1.4 2 .4v2l-2 .4-.6 1.4 1.1 1.7-1.4 1.4-1.7-1.1-1.4.6L9 15H7l-.4-2-1.4-.6-1.7 1.1-1.4-1.4 1.1-1.7L2.6 9.4 1 9V7l1.600-.4.6-1.400L2.100 3.500 3.500 2.100l1.700 1.100L6.600 3zM8 5.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></symbol>
+    <symbol id="i-visto" viewBox="0 0 16 16"><path d="M6.200 13.200 1.500 8.500l1.700-1.700 3 3 6.600-6.600 1.700 1.700z"/></symbol>
+  </svg>
+
+  <main id="main" class="guia">
+    <section class="guia__portada section">
+      <div class="container guia__ancho">
+        <h1 class="guia__titulo">Cómo certificar tu empresa ante el SII</h1>
+        <p class="guia__bajada">Para emitir boletas y facturas electrónicas desde un sistema distinto del gratuito del SII, tu empresa primero debe demostrar que lo hace bien. Eso es certificarse. Aquí ves cada paso, quién lo hace y cómo saber que terminó.</p>
+        <ul class="guia__roles" aria-label="Quién hace cada cosa">
+          <li><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span>Hace en persona los trámites con su clave y las declaraciones.</span></li>
+          <li><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span>Emite, firma con tu certificado y envía los documentos. Te guía en cada trámite.</span></li>
+          <li><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span><span>Aprueba o rechaza. La decisión siempre es del SII.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ MAPA ============ -->
+    <section id="recorrido" class="mapa section" aria-labelledby="recorrido-titulo">
+      <div class="container">
+        <h2 class="section__title mapa__cabeza" id="recorrido-titulo">El recorrido completo</h2>
+        <p class="mapa__desc">Boletas y facturas son dos certificaciones independientes. Puedes hacer una o ambas, y elegir cuál va primero.</p>
+        <ol class="mapa__camino">
+            <li class="mapa__nodo mapa__nodo--inicio">
+              <a class="mapa__tarjeta" href="#etapa-1">
+                <span class="mapa__num">Etapa 1</span>
+                <strong class="mapa__titulo">Preparar la empresa en el SII</strong>
+                <span class="mapa__fin"><b>Termina cuando</b> hay certificado, postulación y permisos.</span>
+                <span class="mapa__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span></span>
+              </a>
+            </li>
+            <li class="mapa__nodo mapa__nodo--boletas">
+              <a class="mapa__tarjeta" href="#etapa-2">
+                <span class="mapa__num">Etapa 2</span>
+                <strong class="mapa__titulo">Boletas</strong>
+                <span class="mapa__fin"><b>Termina cuando</b> el SII informa desde cuándo puedes emitir.</span>
+                <span class="mapa__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </a>
+            </li>
+            <li class="mapa__nodo mapa__nodo--facturas">
+              <a class="mapa__tarjeta" href="#etapa-3">
+                <span class="mapa__num">Etapa 3</span>
+                <strong class="mapa__titulo">Facturas y otros documentos</strong>
+                <span class="mapa__fin"><b>Termina cuando</b> el SII autoriza a la empresa.</span>
+                <span class="mapa__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </a>
+            </li>
+            <li class="mapa__nodo mapa__nodo--final">
+              <a class="mapa__tarjeta" href="#etapa-4">
+                <span class="mapa__num">Etapa 4</span>
+                <strong class="mapa__titulo">Producción</strong>
+                <span class="mapa__fin"><b>Termina cuando</b> el primer documento real queda aceptado.</span>
+                <span class="mapa__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </a>
+            </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ANTES DE EMPEZAR ============ -->
+    <section id="antes" class="section" aria-labelledby="antes-titulo">
+      <div class="container guia__ancho">
+        <h2 class="etapa__titulo" id="antes-titulo">Qué tener listo antes</h2>
+        <ul class="listo">
+          <li><strong>Certificado digital simple, en archivo.</strong> A nombre del representante legal. Si no lo tienes, es el <a href="#paso-1-1">paso 1.1</a>.</li>
+          <li><strong>Las claves del SII.</strong> La personal del representante y la de la empresa. Las usa solo el representante: no nos las envíes.</li>
+          <li><strong>La lista de documentos que necesitas.</strong> Boletas, facturas, notas de crédito y débito, guías de despacho, exentas o exportación. Dinos también cuál es más urgente. Antes de partir, te confirmamos cuáles podemos cubrir.</li>
+          <li><strong>Si hoy facturas con el sistema gratuito del SII.</strong> Para boletas, el SII indica que <a href="https://www.sii.cl/preguntas_frecuentes/bol_electr_vtas_serv/001_380_6568.htm" target="_blank" rel="noopener">ambos sistemas conviven</a>. Para facturas no encontramos una respuesta oficial, así que hay que consultarlo con el SII antes de la declaración final.</li>
+        </ul>
+
+        <h2 class="etapa__titulo guia__separado" id="rut-titulo">Con qué RUT entrar</h2>
+        <p class="guia__texto">Equivocarse de RUT es uno de los errores más comunes. La regla es simple:</p>
+        <div class="ruts">
+          <div class="ruts__caja ruts__caja--personal">
+            <h3 class="ruts__titulo">RUT personal del representante</h3>
+            <p><strong>Casi siempre.</strong> Entras como persona y, dentro de la página, escribes el RUT de la empresa.</p>
+            <p>Certificado, postulación, permisos, folios, avance y declaraciones.</p>
+          </div>
+          <div class="ruts__caja">
+            <h3 class="ruts__titulo">RUT de la empresa</h3>
+            <p><strong>Solo una vez.</strong> Entras con el RUT y la clave de la empresa.</p>
+            <p>Verificación de actividades (<a href="#paso-1-3">paso 1.3</a>).</p>
+          </div>
+        </div>
+
+        <h2 class="etapa__titulo guia__separado" id="palabras-titulo">Cuatro palabras que verás</h2>
+        <dl class="palabras">
+          <div><dt>Ambiente de pruebas</dt><dd>El sitio del SII donde se certifica. Nada de lo que se emite ahí vale como documento real.</dd></div>
+          <div><dt>Producción</dt><dd>El sitio donde los documentos sí valen.</dd></div>
+          <div><dt>Folios</dt><dd>Los números que el SII autoriza para tus documentos. Se bajan en un archivo.</dd></div>
+          <div><dt>Casos o set de pruebas</dt><dd>Los documentos de ejemplo que el SII te pide emitir.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="guia__aviso" aria-label="Cómo usar los pasos">
+      <div class="container guia__ancho">
+        <p><strong>Un paso a la vez.</strong> Abre cada paso para ver qué hacer. No sigas al siguiente hasta ver lo que dice «Listo cuando». Los enlaces al SII se abren en otra pestaña.</p>
+      </div>
+    </section>
+
+    <!-- ============ ETAPA 1 ============ -->
+    <section id="etapa-1" class="etapa section" aria-labelledby="etapa-1-titulo">
+      <div class="container guia__ancho">
+        <p class="etapa__num">Etapa 1</p>
+        <h2 class="etapa__titulo" id="etapa-1-titulo">Preparar la empresa en el SII</h2>
+        <p class="guia__texto">Es la base de todo lo demás. Casi todo lo hace el representante legal, una sola vez. Conviene terminar esta etapa completa antes de seguir, porque más adelante hay un plazo corto.</p>
+        <div class="etapa__pasos">
+            <details class="paso" id="paso-1-1" open>
+              <summary class="paso__cabeza">
+                <span class="paso__num">1.1</span>
+                <h3 class="paso__titulo">Comprar el certificado digital</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Compra un certificado de <strong>firma electrónica simple</strong> a nombre del representante legal.</li>
+                  <li>Pide que venga <strong>en archivo</strong> (termina en .pfx o .p12). Uno en dispositivo USB no sirve, porque el sistema necesita el archivo para firmar.</li>
+                </ol>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>No mandes el archivo ni su clave por correo o chat. Es tu firma: acordaremos contigo una forma segura de cargarlo.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>tienes el archivo y su clave guardados en un lugar seguro.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-1-2">
+              <summary class="paso__cabeza">
+                <span class="paso__num">1.2</span>
+                <h3 class="paso__titulo">Registrar y habilitar el certificado</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Instala el certificado en el navegador que vas a usar.</li>
+                  <li>En <a href="https://www.sii.cl" target="_blank" rel="noopener">sii.cl</a>, entra a Servicios online → Clave tributaria, Clave Única y certificado digital → Certificado digital → Registro de certificado digital, y súbelo.</li>
+                  <li>Abre <a href="https://www2.sii.cl/admin-cntr/cambio/cambio-clave" target="_blank" rel="noopener">www2.sii.cl/admin-cntr/cambio/cambio-clave</a> y elige <strong>«Utilizando Clave Tributaria o Certificado Digital»</strong>. No elijas la opción de solo certificado.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>Son tres cosas distintas y las tres hacen falta. Instalarlo en el navegador no basta.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>entras al SII eligiendo el certificado y no aparece una página en blanco.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-1-3">
+              <summary class="paso__cabeza">
+                <span class="paso__num">1.3</span>
+                <h3 class="paso__titulo">Pedir la verificación de actividades</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Pídela en <a href="https://www4.sii.cl/verificacionactividadesinternetui/?opcion=1#/ingreso" target="_blank" rel="noopener">la página de solicitud del SII</a>.</li>
+                  <li>Revisa la respuesta en <a href="https://www4.sii.cl/verificacionactividadesinternetui/?opcion=2#/consulta" target="_blank" rel="noopener">la página de consulta</a>.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>El <strong>RUT y la clave de la empresa</strong>. Es el único paso de esta guía en que se entra así.</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>Hace falta para facturas y otros documentos. El SII puede pedir antecedentes, así que conviene hacerla al principio.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>la solicitud aparece aprobada.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-1-4">
+              <summary class="paso__cabeza">
+                <span class="paso__num">1.4</span>
+                <h3 class="paso__titulo">Postular al ambiente de pruebas</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Lee <a href="https://maullin.sii.cl/cvc/dte/pe_condiciones.html" target="_blank" rel="noopener">las condiciones del SII</a>. Piden inicio de actividades en primera categoría y ser contribuyente de IVA.</li>
+                  <li>Completa la postulación. El correo que registres recibirá los resultados: usa uno que alguien revise.</li>
+                  <li>Comprueba que la empresa aparezca en <a href="https://maullin.sii.cl/cvc_cgi/dte/pe_avance5" target="_blank" rel="noopener">la página de avance</a>.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>El SII advierte que elimina de este proceso a quien pase seis meses sin actividad.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>la empresa aparece en la página de avance. Anota la <strong>fecha de habilitación</strong>, porque la necesitaremos.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-1-5">
+              <summary class="paso__cabeza">
+                <span class="paso__num">1.5</span>
+                <h3 class="paso__titulo">Dar permisos de firma en el ambiente de pruebas</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Abre <a href="https://www2c.sii.cl/sii-muyd-inter/" target="_blank" rel="noopener">www2c.sii.cl/sii-muyd-inter/</a>. Fíjate en la «c» de <strong>www2c</strong>.</li>
+                  <li>Inicia sesión y completa la verificación en dos pasos.</li>
+                  <li>Escribe el RUT de la empresa y revisa los permisos de la persona dueña del certificado.</li>
+                </ol>
+                <figure class="esquema">
+                  <div class="direcciones">
+                    <div class="direcciones__fila direcciones__fila--si">
+                      <span class="direcciones__uso">✓ Para certificarte (pruebas)</span>
+                      <span class="direcciones__barra">https://<b>www2c</b>.sii.cl/sii-muyd-inter/</span>
+                    </div>
+                    <div class="direcciones__fila">
+                      <span class="direcciones__uso">✗ Todavía no (producción)</span>
+                      <span class="direcciones__barra">https://<b>www2</b>.sii.cl/sii-muyd-inter/</span>
+                    </div>
+                  </div>
+                  <figcaption class="esquema__pie"><strong>Ilustración, no es una captura del SII.</strong> La única diferencia es la letra «c». Son dos listas de permisos separadas.</figcaption>
+                </figure>
+                <figure class="esquema">
+                  <div class="ventana">
+                    <p class="ventana__titulo">Permisos de la empresa</p>
+                    <p class="ventana__campo"><span>Empresa</span><b>RUT de tu empresa</b></p>
+                    <p class="ventana__campo"><span>Persona</span><b>Dueña del certificado</b></p>
+                    <ul class="ventana__checks">
+                      <li>✓ Firmar documentos</li>
+                      <li>✓ Enviar documentos</li>
+                    </ul>
+                  </div>
+                  <figcaption class="esquema__pie"><strong>Ilustración, no es una captura del SII.</strong> Los dos permisos deben estar activos para la persona dueña del certificado.</figcaption>
+                </figure>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>Es el paso que más demora cuando se omite: sin este permiso, el SII rechaza los envíos aunque en producción esté todo bien.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>esa persona tiene activos los permisos para <strong>firmar</strong> y para <strong>enviar</strong> documentos.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-1-6">
+              <summary class="paso__cabeza">
+                <span class="paso__num">1.6</span>
+                <h3 class="paso__titulo">Preparar el sistema</h3>
+                <span class="paso__quien"><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>Creamos tu empresa en nuestro sistema y cargamos el certificado, la actividad económica, la dirección y la fecha de habilitación, tal como el SII los tiene registrados. Si vas a emitir boletas, dejamos lista la página pública donde tus clientes las consultan.</p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>te confirmamos que los datos están cargados y que el certificado funciona.</span></p>
+              </div>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ETAPA 2 ============ -->
+    <section id="etapa-2" class="etapa section etapa--alterna" aria-labelledby="etapa-2-titulo">
+      <div class="container guia__ancho">
+        <p class="etapa__num">Etapa 2</p>
+        <h2 class="etapa__titulo" id="etapa-2-titulo">Boletas electrónicas</h2>
+        <p class="guia__texto">Es la certificación más corta. No depende de la etapa 3: si solo necesitas facturas, puedes saltarla.</p>
+        <div class="etapa__pasos">
+            <details class="paso" id="paso-2-1">
+              <summary class="paso__cabeza">
+                <span class="paso__num">2.1</span>
+                <h3 class="paso__titulo">Pedir los casos de prueba</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>Abre <a href="https://www4.sii.cl/certBolElectDteInternet/?SET=1" target="_blank" rel="noopener">la página de certificación de boletas</a> y descarga el archivo. Trae las boletas de ejemplo que el SII quiere ver.</p>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>tienes el archivo y nos lo entregaste.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-2-2">
+              <summary class="paso__cabeza">
+                <span class="paso__num">2.2</span>
+                <h3 class="paso__titulo">Bajar los folios de prueba</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>En <a href="https://maullin.sii.cl/cvc_cgi/dte/of_solicita_folios" target="_blank" rel="noopener">la solicitud de folios de prueba</a>, pide boleta electrónica: un folio por cada caso.</p>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span><strong>Desde aquí corren 24 horas.</strong> Coordina el momento con nosotros y no lo hagas sin haber terminado la etapa 1.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>tienes el archivo de folios y nos lo entregaste.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-2-3">
+              <summary class="paso__cabeza">
+                <span class="paso__num">2.3</span>
+                <h3 class="paso__titulo">Emitir y enviar las boletas de prueba</h3>
+                <span class="paso__quien"><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>Emitimos las boletas de los casos, las firmamos y las enviamos al SII junto con el reporte de folios.</p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>llega el correo del SII con todas las boletas aceptadas y sin rechazos. Te damos el número de envío.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-2-4">
+              <summary class="paso__cabeza">
+                <span class="paso__num">2.4</span>
+                <h3 class="paso__titulo">Pedir la revisión</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>En <a href="https://www4.sii.cl/certBolElectDteInternet/?SET=2" target="_blank" rel="noopener">la página de revisión</a>, escribe el número de envío que te dimos.</p>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>llega un segundo correo del SII que aprueba los casos.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-2-5">
+              <summary class="paso__cabeza">
+                <span class="paso__num">2.5</span>
+                <h3 class="paso__titulo">Declarar el cumplimiento</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Abre <a href="https://www4.sii.cl/certBolElectDteInternet/" target="_blank" rel="noopener">la página de declaración</a>.</li>
+                  <li>Lee cada declaración y márcala <strong>solo si es cierta</strong>. Resolvemos tus dudas antes.</li>
+                  <li>Escribe la dirección pública de consulta de boletas que te entregamos.</li>
+                  <li>Aprieta «Grabar Declaración».</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>Es una declaración a nombre de tu empresa. Nadie más debe hacerla por ti.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>llega el correo del SII con la fecha desde la que puedes emitir boletas.</span></p>
+              </div>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ETAPA 3 ============ -->
+    <section id="etapa-3" class="etapa section" aria-labelledby="etapa-3-titulo">
+      <div class="container guia__ancho">
+        <p class="etapa__num">Etapa 3</p>
+        <h2 class="etapa__titulo" id="etapa-3-titulo">Facturas y otros documentos</h2>
+        <p class="guia__texto">Tiene cinco partes, y el SII revisa cada una antes de abrir la siguiente. Incluye los tipos que elijas: facturas, notas de crédito y débito, guías de despacho, facturas exentas, exportación y otros.</p>
+        <div class="etapa__pasos">                <ol class="mini" aria-label="Las cinco partes de la etapa 3">
+                  <li>Casos</li><li>Simulación</li><li>Intercambio</li><li>Muestras</li><li>Declaración</li>
+                </ol>
+
+            <details class="paso" id="paso-3-1">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.1</span>
+                <h3 class="paso__titulo">Bajar los casos de prueba, una sola vez</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>En <a href="https://maullin.sii.cl/cvc_cgi/dte/pe_generar" target="_blank" rel="noopener">la página de casos de prueba</a>, marca <strong>todos los tipos de documento</strong> que acordamos.</li>
+                  <li>Descarga el archivo y entréganoslo. Lo comparamos juntos con la lista.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>No generes otro archivo después: reemplaza al anterior.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>el archivo trae todos los tipos acordados.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-3-2">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.2</span>
+                <h3 class="paso__titulo">Bajar los folios de prueba</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Te decimos cuántos folios pedir de cada tipo. Se piden en <a href="https://maullin.sii.cl/cvc_cgi/dte/of_solicita_folios" target="_blank" rel="noopener">la solicitud de folios de prueba</a>.</li>
+                  <li>Para pedir el tipo siguiente, abre de nuevo la dirección. No uses el botón «atrás».</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>Si se pierde una descarga, no pidas otro folio: recupérala en <a href="https://maullin.sii.cl/cvc_cgi/dte/rf_reobtencion1_folios" target="_blank" rel="noopener">reobtención de folios</a>.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>tenemos un archivo de folios por cada tipo de documento.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-3-3">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.3</span>
+                <h3 class="paso__titulo">Enviar los casos y declarar el avance</h3>
+                <span class="paso__quien"><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li><strong>Farolabs</strong> emite y envía cada grupo de casos, y te entrega los números y fechas de envío.</li>
+                  <li><strong>El representante</strong> los escribe en <a href="https://maullin.sii.cl/cvc_cgi/dte/pe_avance1" target="_blank" rel="noopener">la declaración de avance</a> y aprieta «Confirmar Revisión».</li>
+                  <li><strong>El SII</strong> revisa cada grupo. Si rechaza uno, lo corregimos y lo enviamos de nuevo.</li>
+                </ol>
+                <figure class="esquema">
+                  <div class="ventana">
+                    <p class="ventana__titulo">Avance de la empresa</p>
+                    <p class="ventana__campo"><span>Set básico</span><b>✓ Revisado conforme</b></p>
+                    <p class="ventana__campo"><span>Set de guías</span><b>… En revisión</b></p>
+                    <p class="ventana__campo"><span>Set de exportación</span><b>○ Por realizar</b></p>
+                  </div>
+                  <figcaption class="esquema__pie"><strong>Ilustración, no es una captura del SII.</strong> Cada grupo de casos avanza por separado. No se pasa a la etapa siguiente sin revisar que no falte ninguno.</figcaption>
+                </figure>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--ojo"><strong class="paso__etiqueta">Ojo</strong> <span>Antes de apretar «Avanzar Siguiente Paso», revisen juntos que no falte ningún tipo: cierra esta parte.</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>todos los grupos dicen «REVISADO CONFORME».</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-3-4">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.4</span>
+                <h3 class="paso__titulo">Simulación</h3>
+                <span class="paso__quien"><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Nos cuentas qué vendes y cómo cobras, para que los documentos se parezcan a tu operación real.</li>
+                  <li><strong>Farolabs</strong> envía entre 20 y 100 documentos juntos, con todos los tipos que certificas.</li>
+                  <li><strong>El representante</strong> declara el envío en la misma página de avance.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>la simulación dice «REVISADO CONFORME».</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-3-5">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.5</span>
+                <h3 class="paso__titulo">Intercambio de documentos</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li><strong>El representante</strong> descarga un archivo desde <a href="https://www4.sii.cl/pfeInternet/" target="_blank" rel="noopener">la página de intercambio</a>.</li>
+                  <li><strong>Farolabs</strong> prepara y firma tres respuestas.</li>
+                  <li><strong>El representante</strong> las sube en la misma página.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>la página valida los tres archivos y la etapa cambia a documentos impresos.</span></p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-3-6">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.6</span>
+                <h3 class="paso__titulo">Muestras impresas</h3>
+                <span class="paso__quien"><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li><strong>Farolabs</strong> genera los PDF de los documentos de prueba.</li>
+                  <li><strong>El representante</strong> los sube al sitio del SII y los envía a revisión.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>el SII informa el resultado de la revisión.</span></p>
+                <p class="paso__general">Este paso lo explicamos en general, a partir de los manuales del SII. El detalle se revisa contigo cuando llegue el momento.</p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-3-7">
+              <summary class="paso__cabeza">
+                <span class="paso__num">3.7</span>
+                <h3 class="paso__titulo">Declaración final</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>El representante lee y confirma, con su certificado, que la empresa cumple lo que pide el SII. Antes de hacerlo hay que aclarar qué pasa con el sistema gratuito, si hoy lo usas.</p>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>el SII informa la autorización y la fecha desde la que rige.</span></p>
+                <p class="paso__general">Este paso lo explicamos en general, a partir de los manuales del SII. El detalle se revisa contigo cuando llegue el momento.</p>
+              </div>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ETAPA 4 ============ -->
+    <section id="etapa-4" class="etapa section etapa--alterna" aria-labelledby="etapa-4-titulo">
+      <div class="container guia__ancho">
+        <p class="etapa__num">Etapa 4</p>
+        <h2 class="etapa__titulo" id="etapa-4-titulo">Producción: documentos reales</h2>
+        <p class="guia__texto">Hasta aquí todo fue de prueba. Desde ahora, cada documento tiene efecto tributario. Por eso se empieza con uno solo.</p>
+        <div class="etapa__pasos">
+            <details class="paso" id="paso-4-1">
+              <summary class="paso__cabeza">
+                <span class="paso__num">4.1</span>
+                <h3 class="paso__titulo">Comprobar la autorización</h3>
+                <span class="paso__quien"><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <p>Buscamos tu empresa en <a href="https://palena.sii.cl/cvc/dte/ee_empresas_dte.html" target="_blank" rel="noopener">la consulta pública de empresas autorizadas</a> y copiamos los datos de la resolución, que van en cada documento.</p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>la empresa aparece autorizada para los documentos que certificó.</span></p>
+                <p class="paso__general">Este paso lo explicamos en general, a partir de los manuales del SII. El detalle se revisa contigo cuando llegue el momento.</p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-4-2">
+              <summary class="paso__cabeza">
+                <span class="paso__num">4.2</span>
+                <h3 class="paso__titulo">Revisar permisos y pedir folios reales</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Revisa los permisos de firma y envío, ahora en la dirección <strong>sin «c»</strong>: <a href="https://www2.sii.cl/sii-muyd-inter/" target="_blank" rel="noopener">www2.sii.cl/sii-muyd-inter/</a>.</li>
+                  <li>Pide los folios reales en <a href="https://palena.sii.cl/cvc_cgi/dte/of_solicita_folios" target="_blank" rel="noopener">la solicitud de folios de producción</a>. Los de prueba no sirven.</li>
+                </ol>
+                <p class="paso__dato"><strong class="paso__etiqueta">Entras con</strong> <span>Tu <strong>RUT personal</strong> (el del representante legal).</span></p>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>los permisos están activos y tenemos los folios reales.</span></p>
+                <p class="paso__general">Este paso lo explicamos en general, a partir de los manuales del SII. El detalle se revisa contigo cuando llegue el momento.</p>
+              </div>
+            </details>
+
+            <details class="paso" id="paso-4-3">
+              <summary class="paso__cabeza">
+                <span class="paso__num">4.3</span>
+                <h3 class="paso__titulo">Emitir el primer documento real</h3>
+                <span class="paso__quien"><span class="quien quien--rep"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-persona"></use></svg>Representante legal</span><span class="quien quien--faro"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-engranaje"></use></svg>Farolabs</span><span class="quien quien--sii"><svg class="guia__icono" aria-hidden="true" focusable="false"><use href="#i-visto"></use></svg>El SII revisa</span></span>
+              </summary>
+              <div class="paso__cuerpo">
+                <ol class="paso__lista">
+                  <li>Tú decides el cliente, el detalle y el monto de <strong>un solo documento</strong>.</li>
+                  <li><strong>Farolabs</strong> lo emite con tu autorización.</li>
+                  <li>Revisamos juntos la respuesta del SII y el PDF antes de emitir el resto.</li>
+                </ol>
+                <p class="paso__dato paso__dato--listo"><strong class="paso__etiqueta">Listo cuando</strong> <span>el SII acepta el documento y aparece en la consulta pública.</span></p>
+                <p class="paso__general">Este paso lo explicamos en general, a partir de los manuales del SII. El detalle se revisa contigo cuando llegue el momento.</p>
+              </div>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TROPIEZOS ============ -->
+    <section id="errores" class="section" aria-labelledby="errores-titulo">
+      <div class="container">
+        <h2 class="section__title" id="errores-titulo">Los errores que más demoran</h2>
+        <div class="revisiones">
+          <h3 class="revisiones__titulo">El más común: creer que «recibido» es «aprobado»</h3>
+          <ol class="revisiones__pasos">
+            <li><strong>1. Envío recibido</strong><span>El SII revisó el formato y la firma. <b>Todavía no está aprobado.</b></span></li>
+            <li><strong>2. Casos aprobados</strong><span>El SII revisó el contenido. <b>Recién ahora se puede avanzar.</b></span></li>
+          </ol>
+        </div>
+        <ul class="tropiezos">
+          <li class="tropiezo">
+            <h3 class="tropiezo__titulo">Un rechazo que dice «Rut No Autorizado a Firmar»</h3>
+            <p><strong>Qué pasa:</strong> Falta el permiso de firma en el ambiente de pruebas.</p>
+            <p><strong>Qué hacer:</strong> No reenviar. Revisar los permisos en <strong>www2c</strong>.sii.cl.</p>
+            <p><a href="#paso-1-5">Ver el paso 1.5</a></p>
+          </li>
+          <li class="tropiezo">
+            <h3 class="tropiezo__titulo">Una página en blanco después de elegir el certificado</h3>
+            <p><strong>Qué pasa:</strong> La cuenta del representante no está habilitada para entrar con certificado.</p>
+            <p><strong>Qué hacer:</strong> Habilitar «Clave Tributaria o Certificado Digital».</p>
+            <p><a href="#paso-1-2">Ver el paso 1.2</a></p>
+          </li>
+          <li class="tropiezo">
+            <h3 class="tropiezo__titulo">«rutAutenticado distinto a rutTitular» o «No estás registrado como Representante Legal»</h3>
+            <p><strong>Qué pasa:</strong> Entraste con el RUT de la empresa.</p>
+            <p><strong>Qué hacer:</strong> Cerrar sesión y entrar con el RUT personal.</p>
+            <p><a href="#paso-1-2">Ver el paso 1.2</a></p>
+          </li>
+          <li class="tropiezo">
+            <h3 class="tropiezo__titulo">«no registra Verificacion de Actividades» al pedir folios</h3>
+            <p><strong>Qué pasa:</strong> La verificación falta o se aprobó hace muy poco.</p>
+            <p><strong>Qué hacer:</strong> Pedirla con el RUT de la empresa. Si ya está aprobada, esperar unos minutos.</p>
+            <p><a href="#paso-1-3">Ver el paso 1.3</a></p>
+          </li>
+          <li class="tropiezo">
+            <h3 class="tropiezo__titulo">El plazo de 24 horas de las boletas se acaba</h3>
+            <p><strong>Qué pasa:</strong> Se bajaron los folios antes de tener todo listo.</p>
+            <p><strong>Qué hacer:</strong> Terminar la etapa 1 antes de pedir folios de boleta.</p>
+            <p><a href="#paso-2-2">Ver el paso 2.2</a></p>
+          </li>
+          <li class="tropiezo">
+            <h3 class="tropiezo__titulo">Faltan tipos de documento a mitad de camino</h3>
+            <p><strong>Qué pasa:</strong> La lista no se acordó completa al principio.</p>
+            <p><strong>Qué hacer:</strong> Definir todos los tipos antes de bajar los casos.</p>
+            <p><a href="#paso-3-1">Ver el paso 3.1</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ LÍMITES Y CONTACTO ============ -->
+    <section id="contacto-guia" class="guia__cierre section" aria-labelledby="cierre-titulo">
+      <div class="container guia__ancho">
+        <h2 class="guia__cierre-titulo" id="cierre-titulo">¿Quieres certificar tu empresa?</h2>
+        <p>Cuéntanos tres cosas: qué documentos necesitas, cuál es más urgente y si hoy usas el sistema gratuito del SII.</p>
+        <p>En la página de inicio, aprieta <strong>«Necesito ayuda»</strong> y completa el formulario. No incluyas claves ni tu certificado.</p>
+        <p><a href="./#hero" class="btn guia__boton">Ir al formulario de contacto</a></p>
+        <p class="guia__legal">Farolabs es una empresa privada. No es parte del SII ni cuenta con su respaldo. El SII decide cada aprobación y sus tiempos, por lo que no podemos garantizar un resultado ni un plazo. Las páginas del SII pueden cambiar: si algo no coincide con esta guía, vale lo que diga el SII. Última revisión: diciembre de 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__brand">
+        <img src="assets/brand/faro.svg" alt="Farolabs" height="18" class="footer__logo" loading="lazy">
+        <span class="footer__name">FAROLABS</span>
+      </div>
+      <p class="footer__copy">&copy; <span data-year></span> Farolabs. Todos los derechos reservados.</p>
+      <p class="footer__copy"><a href="certificacion-sii.html">Guía de certificación ante el SII</a></p>
+      <p class="footer__copy"><a href="privacidad.html">Política de Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/guia.js" defer></script>
+</body>
+</html>
