@@ -10,7 +10,8 @@ https://farolabs.pro (GitHub Pages + dominio propio en Cloudflare).
 ## 1. Arquitectura
 
 ### 1.1 Stack
-- HTML5 semántico (sitio one-page en `index.html` + página aparte `privacidad.html`).
+- HTML5 semántico (sitio one-page en `index.html` + páginas aparte `privacidad.html`
+  y `certificacion-sii.html`).
 - CSS moderno: variables (custom properties), grid, flexbox. Un solo stylesheet.
 - Vanilla JS (sin frameworks, sin build step). Un solo script IIFE.
 - Backend de formulario desacoplado vía endpoint configurable (Google Apps Script).
@@ -21,13 +22,15 @@ https://farolabs.pro (GitHub Pages + dominio propio en Cloudflare).
 farolabs-v3/
 ├── index.html          (página principal; todo el sitio one-page aquí)
 ├── privacidad.html     (Política de Privacidad, aparte, enlazada en footer)
+├── certificacion-sii.html (guía de certificación ante el SII, ver sección 8)
 ├── robots.txt
 ├── sitemap.xml
 ├── favicon.svg         (cúpula del faro blanco, recorte cuadrado 430 0 520 260)
 ├── css/
 │   └── styles.css       (design tokens + BEM, un solo archivo)
 ├── js/
-│   └── main.js          (IIFE con 'use strict', módulos por comentarios)
+│   ├── main.js          (IIFE con 'use strict', módulos por comentarios)
+│   └── guia.js          (solo certificacion-sii.html: abre el paso enlazado)
 ├── backend/
 │   └── apps-script.js   (referencia del Apps Script; el código real corre en Google)
 └── assets/
@@ -69,13 +72,15 @@ farolabs-v3/
   - skip-link (accesibilidad).
   - `<header>` con logo (faro-indigo.svg, 22px) + botón menú hamburguesa
     (`data-menu-btn`) + `<nav>` (`data-menu`). El nav tiene: Inicio (#hero),
-    Bitácora (#valores), Contacto (abre el formulario del hero vía `data-help-open`).
+    Bitácora (#valores), Factura electrónica (`certificacion-sii.html`), Contacto
+    (abre el formulario del hero vía `data-help-open`).
   - `<main>`:
     - `#hero`      (grid 2 columnas; ver sección 2). El `<h1 class="hero__heading">`
       agrupa la marca (`.hero__title`) y el subtítulo (`.hero__subtitle`) como spans.
     - `#valores`   (Bitácora del Faro: grid 50/50; ver sección 4).
   - `<footer>` con marca (faro.svg blanco, 18px, a la izquierda del texto),
-    año dinámico (`data-year`) y enlace a Política de Privacidad.
+    año dinámico (`data-year`) y enlaces a la guía de certificación y a la
+    Política de Privacidad.
   - `<script src="js/main.js" defer>`.
 - `privacidad.html`: misma cabecera/footer, sección con la política (texto
   chileno, Ley 19.628/21.719), enlazada desde el footer de ambas páginas.
@@ -397,3 +402,25 @@ software es el último paso y el mercado de venta de software está saturado).
   en el editor de Apps Script de la hoja (debe actualizarse allí al cambiar).
 - No commitear a GitHub el ID real de la hoja ni la URL del script (usar
   placeholders en el repo).
+
+## 8. Guía de certificación ante el SII (`certificacion-sii.html`)
+
+Explica al dueño de una empresa cómo certificarse para emitir documentos
+tributarios electrónicos con Farolabs. Enlazada desde el menú y el footer.
+
+- **Orden:** portada con los tres responsables, mapa de etapas (1 → 2 y 3 en
+  paralelo → 4), qué tener listo, con qué RUT entrar, vocabulario, pasos por
+  etapa, errores que más demoran y contacto.
+- **Pasos:** cada uno es un `<details>` nativo (funciona sin JS) con qué hacer,
+  «Entras con», «Ojo» y «Listo cuando». `js/guia.js` abre el paso enlazado.
+- **Responsables (`.quien`):** siempre ícono + texto + borde distinto. Nunca
+  distinguirlos solo por color.
+- **Esquemas:** dibujos propios en HTML/CSS, rotulados «Ilustración, no es una
+  captura del SII». No usar el logo del SII ni imitar su sitio.
+- **Contacto:** solo el formulario del hero; no hay otro medio.
+- **Regla de honestidad:** no afirmar que Farolabs está certificada para
+  facturas, que ya certificó a otras empresas ni que tiene respaldo del SII. No
+  prometer plazos ni resultados. Las muestras impresas, la declaración final de
+  facturas y la producción se explican en general hasta que estén comprobadas.
+- **Mantención:** las direcciones y textos del SII cambian. Al revisarlos,
+  actualizar la fecha de «Última revisión» en la página y `sitemap.xml`.
